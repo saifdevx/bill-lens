@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { StringKey } from "../i18n/strings";
-import { SCREEN } from "../lib/motion";
+import { SCREEN, screenExit } from "../lib/motion";
 
 const STEPS: StringKey[] = [
   "analyzing.1",
@@ -41,8 +41,7 @@ export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
   const status = isSlow ? "analyzing.slow" : (steps[step % steps.length] ?? "analyzing.1");
   return (
     <motion.main
-      exit={{ opacity: 0, y: -16 }}
-      transition={{ ...SCREEN, duration: 0.2 }}
+      exit={screenExit}
       className="mx-auto flex max-w-md flex-col items-center overflow-x-clip px-5 pt-6 pb-8"
     >
       <h1 className="sr-only">{t("analyzing.title")}</h1>
@@ -58,9 +57,10 @@ export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
         {/* Every bill gets the same frame as the one on Home, so the move between them never distorts */}
         <motion.div
           layoutId="bill"
-          style={{ rotate: 0, borderRadius: 16 }}
+          layoutDependency="analyzing"
+          style={{ rotate: 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 26 }}
-          className="relative aspect-[600/880] w-full overflow-hidden bg-white shadow-[0_24px_48px_-20px_rgba(91,61,224,0.6)]"
+          className="relative aspect-[600/880] w-full overflow-hidden rounded-2xl bg-white shadow-[0_24px_48px_-20px_rgba(91,61,224,0.6)]"
         >
           {imageUrl !== null ? (
             <img
@@ -89,27 +89,34 @@ export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
         </motion.div>
       </div>
 
-      <div role="status" className="mt-9 flex min-h-12 items-center text-center">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={status}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.16 }}
-            className="text-lg font-semibold text-violet-ink"
-          >
-            {t(status)}
-          </motion.p>
-        </AnimatePresence>
-      </div>
-      <button
-        type="button"
-        onClick={onCancel}
-        className="mt-3 min-h-12 rounded-button px-6 font-semibold text-muted hover:bg-forest/6"
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={SCREEN}
+        className="mt-9 flex flex-col items-center"
       >
-        {t("analyzing.cancel")}
-      </button>
+        <div role="status" className="flex min-h-12 items-center text-center">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={status}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16 }}
+              className="text-lg font-semibold text-violet-ink"
+            >
+              {t(status)}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+        <button
+          type="button"
+          onClick={onCancel}
+          className="mt-3 min-h-12 rounded-button px-6 font-semibold text-muted hover:bg-forest/6"
+        >
+          {t("analyzing.cancel")}
+        </button>
+      </motion.div>
     </motion.main>
   );
 }

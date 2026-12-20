@@ -4,6 +4,9 @@ import type { Lang2 } from "../types";
 export const strings = {
   "app.name": { en: "Bill Lens", ur: "بل لینس" },
   "app.language": { en: "Language", ur: "زبان" },
+  "app.sound": { en: "Sound effects", ur: "آوازیں" },
+  "app.soundOn": { en: "Sound effects are on", ur: "آوازیں آن ہیں" },
+  "app.soundOff": { en: "Sound effects are off", ur: "آوازیں بند ہیں" },
   "app.title": {
     en: "Bill Lens: your electricity bill, crystal clear",
     ur: "بل لینس: آپ کا بجلی کا بل، صاف صاف",
@@ -24,6 +27,7 @@ export const strings = {
   "home.gemini": { en: "Powered by Gemini", ur: "جیمینائی کی مدد سے" },
   "home.chip.charges": { en: "Every charge explained", ur: "ہر چارج کی وضاحت" },
   "home.chip.languages": { en: "Urdu & English", ur: "اردو اور انگریزی" },
+  "home.chip.listen": { en: "Listen out loud", ur: "آواز میں سنیں" },
   "home.chip.trend": { en: "12-month trend", ur: "12 ماہ کا رجحان" },
   "home.footer": {
     en: "Built in Pakistan for DevFest 2026 · GDG Cloud Islamabad",
@@ -148,6 +152,20 @@ export const strings = {
   },
 
   "summary.title": { en: "In simple words", ur: "آسان الفاظ میں" },
+  "listen.start": { en: "Listen", ur: "سنیں" },
+  "listen.loading": { en: "Getting ready…", ur: "تیار ہو رہا ہے…" },
+  "listen.pause": { en: "Pause", ur: "روکیں" },
+  "listen.resume": { en: "Continue", ur: "جاری رکھیں" },
+  "listen.stop": { en: "Stop listening", ur: "سننا بند کریں" },
+  "listen.noUrdu": {
+    en: "This device doesn’t have an Urdu voice yet. You can listen in English instead.",
+    ur: "اس ڈیوائس میں ابھی اردو آواز موجود نہیں۔ آپ انگریزی میں سن سکتے ہیں۔",
+  },
+  "listen.inEnglish": { en: "Listen in English", ur: "انگریزی میں سنیں" },
+  "listen.failed": {
+    en: "The voice didn’t start. Check your internet connection, then tap Listen again.",
+    ur: "آواز شروع نہیں ہو سکی۔ اپنا انٹرنیٹ کنکشن دیکھیں اور دوبارہ سنیں کا بٹن دبائیں۔",
+  },
 
   "donut.title": { en: "Where your money went", ur: "آپ کے پیسے کہاں گئے" },
   "donut.total": { en: "Total", ur: "کل" },

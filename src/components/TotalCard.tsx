@@ -12,8 +12,10 @@ export function TotalCard({ bill, isSample }: { bill: BillAnalysis; isSample: bo
   const hasStub = bill.dueDate !== null || bill.payableAfterDueDate !== null;
 
   return (
-    <div className="text-white drop-shadow-[0_18px_28px_rgba(1,65,28,0.28)]">
-      <div className={`bg-forest px-5 pt-5 pb-6 ${hasStub ? "ticket-top" : "rounded-card"}`}>
+    <div className="relative text-white">
+      {/* A separate layer: a filter shadow would be redrawn on every step of the count-up */}
+      <div aria-hidden className="absolute inset-0 rounded-card shadow-[0_18px_40px_-8px_rgba(1,65,28,0.38)]" />
+      <div className={`relative bg-forest px-5 pt-5 pb-6 ${hasStub ? "ticket-top" : "rounded-card"}`}>
         <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
           {bill.provider !== null ? (
             <p className="font-semibold text-white/85" dir="auto">{bill.provider}</p>

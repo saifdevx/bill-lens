@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
-import { AnimatedBackground } from "./components/AnimatedBackground";
+import { useEffect } from "react";
 import { TopBar } from "./components/TopBar";
+import { listenForTaps, startHum, stopHum } from "./lib/sound";
 import { useBillFlow } from "./lib/useBillFlow";
 import { AnalyzingScreen } from "./screens/AnalyzingScreen";
 import { ErrorScreen } from "./screens/ErrorScreen";
@@ -11,9 +12,17 @@ const scrollToTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 export function App() {
   const flow = useBillFlow();
+  const isAnalyzing = flow.screen.name === "analyzing";
+
+  useEffect(listenForTaps, []);
+  useEffect(() => {
+    if (!isAnalyzing) return;
+    startHum();
+    return stopHum;
+  }, [isAnalyzing]);
+
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatedBackground />
       <TopBar />
       <AnimatePresence mode="wait" initial={false} onExitComplete={scrollToTop}>
         <CurrentScreen key={flow.screen.name} {...flow} />
@@ -25,7 +34,7 @@ export function App() {
 function CurrentScreen({ screen, goHome, startSample, startFile }: ReturnType<typeof useBillFlow>) {
   switch (screen.name) {
     case "home":
-      return <HomeScreen onPick={startFile} onTrySample={startSample} />;
+      return <HomeScreen hasBill={screen.hasBill} onPick={startFile} onTrySample={startSample} />;
     case "analyzing":
       return (
         <AnalyzingScreen imageUrl={screen.imageUrl} isSample={screen.isSample} onCancel={goHome} />

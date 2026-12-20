@@ -2,6 +2,29 @@
 
 Non-obvious choices, newest checkpoint first.
 
+## Checkpoint 2A
+
+**Mute does not silence Listen.** Mute is for sounds the app makes by itself. Tapping Listen is a request to hear something.
+
+**No Urdu voice: offer, don't switch.** The PRD read English automatically. Someone who chose Urdu may not follow it, so the app asks first. The message sits under the button, not in a toast that disappears.
+
+**Pause is stop plus "repeat this sentence".** Android ignores or cancels on `speechSynthesis.pause()`. Reading sentence by sentence makes pausing work everywhere and avoids Chrome cutting off long speech.
+
+**Amounts are reworded for the voice only.** "Rs 18,954" is spoken as "18954 rupees". The screen text is unchanged.
+
+**Sounds.**
+- The hum is 196 Hz plus a fifth, because small phone speakers cannot play a deeper one. Its wobble matches the scan line.
+- One listener on the page gives every button its tap, so new buttons need no wiring.
+- Chime and alert queue, so they never overlap.
+
+**Language flip.** Motion treats the direction change as elements moving, so the language pill, the Home bill and the charge rows slid across the screen. `layoutDependency` limits those moves to real ones, and the pill is now plain CSS.
+
+**Press feedback is one CSS rule**, not Motion on each button. It covers every button and runs without JavaScript.
+
+**Cheap-phone speed.** Removed the card backdrop blur, and the filter shadow that was redrawn on each step of the total's count-up. The bill's corners no longer animate, only its position and scale.
+
+**React is a separate build file.** The single bundle passed Vite's 500 kB warning. React rarely changes, so browsers can keep it cached.
+
 ## Checkpoint 1B
 
 **Gemini request.** Field names come from the live docs, not the PRD's older ones. Sources: [structured output](https://ai.google.dev/gemini-api/docs/generate-content/structured-output), [thinking](https://ai.google.dev/gemini-api/docs/generate-content/thinking), [media resolution](https://ai.google.dev/gemini-api/docs/media-resolution), [Helium notes](https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium), [Netlify limits](https://docs.netlify.com/build/edge-functions/limits/).

@@ -6,11 +6,13 @@ import { DonutChart } from "../components/DonutChart";
 import { FlagCard } from "../components/FlagCard";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SavingTips } from "../components/SavingTips";
+import { SummaryCard } from "../components/SummaryCard";
 import { TotalCard } from "../components/TotalCard";
 import { TrendChart } from "../components/TrendChart";
 import { useLanguage } from "../i18n/LanguageContext";
 import { analyseUsage, mergeFlags } from "../lib/checks";
-import { SCREEN, rise, stagger } from "../lib/motion";
+import { SCREEN, rise, screenExit, stagger } from "../lib/motion";
+import { playAlert } from "../lib/sound";
 import type { BillAnalysis } from "../types";
 
 interface Props {
@@ -29,7 +31,7 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
 
   return (
-    <motion.main exit={{ opacity: 0, y: -16 }} transition={SCREEN}>
+    <motion.main exit={screenExit}>
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -50,7 +52,7 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
 
         {bill.summary[lang] ? (
           <Section title={t("summary.title")}>
-            <p className="text-lg">{bill.summary[lang]}</p>
+            <SummaryCard summary={bill.summary} flags={flags} />
           </Section>
         ) : null}
         {bill.charges.length > 0 ? (
@@ -64,8 +66,13 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
         {flags.length > 0 ? (
           <Section title={t("flags.title")}>
             <ul className="space-y-3">
-              {flags.map((flag) => (
-                <FlagCard key={flag.title.en} flag={flag} />
+              {/* Alerts are sorted first, so only the first card can need the tone */}
+              {flags.map((flag, i) => (
+                <FlagCard
+                  key={flag.title.en}
+                  flag={flag}
+                  onSeen={i === 0 && flag.severity === "alert" ? playAlert : undefined}
+                />
               ))}
             </ul>
           </Section>
@@ -86,14 +93,19 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
         </motion.p>
       </motion.div>
 
-      <div className="sticky bottom-0 bg-linear-to-t from-bg via-bg/90 to-transparent px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ ...SCREEN, delay: 0.3 }}
+        className="sticky bottom-0 bg-linear-to-t from-bg via-bg/90 to-transparent px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]"
+      >
         <div className="mx-auto max-w-[560px]">
           <PrimaryButton onClick={onHome}>
             <ScanLine className="size-5.5" aria-hidden />
             {t(isSample ? "results.tryYours" : "results.scanAnother")}
           </PrimaryButton>
         </div>
-      </div>
+      </motion.div>
     </motion.main>
   );
 }

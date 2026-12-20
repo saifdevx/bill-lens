@@ -5,7 +5,7 @@ import { PrimaryButton } from "../components/PrimaryButton";
 import { SecondaryButton } from "../components/SecondaryButton";
 import { useLanguage } from "../i18n/LanguageContext";
 import { canRetrySameFile, type BillErrorCode } from "../lib/billError";
-import { SCREEN } from "../lib/motion";
+import { screenFade } from "../lib/motion";
 
 const ICONS: Record<BillErrorCode, LucideIcon> = {
   BAD_FILE: ImageOff,
@@ -35,10 +35,7 @@ export function ErrorScreen({ code, onRetry, onTrySample, onHome }: Props) {
 
   return (
     <motion.main
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -16 }}
-      transition={SCREEN}
+      {...screenFade}
       className="mx-auto flex max-w-md flex-col items-center px-5 pt-12 pb-10 text-center"
     >
       <span className="flex size-24 items-center justify-center rounded-full bg-amber/30">

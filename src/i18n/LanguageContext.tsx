@@ -1,10 +1,12 @@
 import { useAnimate, useReducedMotion } from "motion/react";
-import { createContext, use, useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, use, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Lang } from "../types";
 import { fill, strings, type StringKey, type Vars } from "./strings";
 
 interface LanguageValue {
   lang: Lang;
+  /** The language just tapped. `lang` follows once the old text has faded out. */
+  chosen: Lang;
   setLang: (lang: Lang) => void;
   t: (key: StringKey, vars?: Vars) => string;
 }
@@ -24,6 +26,8 @@ function initialLang(): Lang {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState(initialLang);
+  const [chosen, setChosen] = useState(lang);
+  const latest = useRef(lang);
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const reduced = useReducedMotion();
 
@@ -33,24 +37,29 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.title = strings["app.title"][lang];
   }, [lang]);
 
-  /** Fade out, swap text and direction while hidden, fade back in (200 ms in all) */
+  /** Fade out, swap text and direction while hidden, fade back in */
   const setLang = useCallback(
     async (next: Lang) => {
+      if (next === latest.current) return;
+      latest.current = next;
+      setChosen(next);
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch {
         // The choice still applies to this visit
       }
       if (!reduced) await animate(scope.current, { opacity: 0 }, { duration: 0.1 });
+      // Tapped back before the fade ended: that newer tap finishes the job
+      if (latest.current !== next) return;
       setLangState(next);
-      if (!reduced) animate(scope.current, { opacity: 1 }, { duration: 0.1, delay: 0.03 });
+      if (!reduced) animate(scope.current, { opacity: 1 }, { duration: 0.18, delay: 0.03 });
     },
     [animate, reduced, scope],
   );
 
   const value = useMemo<LanguageValue>(
-    () => ({ lang, setLang, t: (key, vars) => fill(strings[key][lang], vars) }),
-    [lang, setLang],
+    () => ({ lang, chosen, setLang, t: (key, vars) => fill(strings[key][lang], vars) }),
+    [lang, chosen, setLang],
   );
 
   return (

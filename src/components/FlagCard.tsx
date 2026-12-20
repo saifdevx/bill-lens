@@ -1,4 +1,5 @@
 import { CircleAlert, Info, TriangleAlert, type LucideIcon } from "lucide-react";
+import { motion } from "motion/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { Flag, Severity } from "../types";
 
@@ -8,11 +9,21 @@ const LOOK: Record<Severity, { Icon: LucideIcon; card: string; icon: string; ink
   info: { Icon: Info, card: "bg-[#e0f0ff]", icon: "bg-sky text-forest", ink: "text-sky-ink" },
 };
 
-export function FlagCard({ flag }: { flag: Flag }) {
+interface Props {
+  flag: Flag;
+  /** Called once, when half of the card has scrolled into view */
+  onSeen?: (() => void) | undefined;
+}
+
+export function FlagCard({ flag, onSeen }: Props) {
   const { lang, t } = useLanguage();
   const { Icon, card, icon, ink } = LOOK[flag.severity];
   return (
-    <li className={`flex gap-3.5 rounded-card p-5 ${card}`}>
+    <motion.li
+      onViewportEnter={onSeen}
+      viewport={{ once: true, amount: 0.5 }}
+      className={`flex gap-3.5 rounded-card p-5 ${card}`}
+    >
       <span className={`flex size-10 shrink-0 items-center justify-center rounded-full ${icon}`}>
         <Icon className="size-5.5" aria-hidden />
       </span>
@@ -25,6 +36,6 @@ export function FlagCard({ flag }: { flag: Flag }) {
         <p className={`mt-3 text-sm font-bold ${ink}`}>{t("flags.action")}</p>
         <p>{flag.action[lang]}</p>
       </div>
-    </li>
+    </motion.li>
   );
 }

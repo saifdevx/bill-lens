@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { StringKey } from "../i18n/strings";
 import { useLanguage } from "../i18n/LanguageContext";
+import { SCREEN } from "../lib/motion";
 
 /** Where the lens stops on sample-bill.svg, as fractions of its width and height */
 const STOPS: { key: StringKey; x: number; y: number }[] = [
@@ -15,13 +16,23 @@ const LENS = 0.72;
 const ZOOM = 2.3;
 const GLIDE = { duration: 0.9, ease: [0.6, 0, 0.2, 1] as const };
 
+/** The lens waits for the bill to settle, and is gone before the bill leaves */
+const LENS_IN = { duration: 0.25, delay: 0.25 };
+const LENS_OUT = { duration: 0.18 };
+
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 /**
  * A working magnifier. The lens moves one way and the enlarged bill inside it moves the other,
  * so the glass always shows the spot underneath. Percentages keep it exact at any size.
  */
-export function LensBill({ imageUrl }: { imageUrl: string }) {
+interface Props {
+  imageUrl: string;
+  /** False when the bill is travelling back from Analyzing and must stay visible */
+  fadeIn: boolean;
+}
+
+export function LensBill({ imageUrl, fadeIn }: Props) {
   const { t } = useLanguage();
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -37,17 +48,33 @@ export function LensBill({ imageUrl }: { imageUrl: string }) {
   const inner = { x: pct(-stop.x), y: pct(-stop.y) };
 
   return (
-    <div role="img" aria-label={t("home.billAlt")} dir="ltr" className="relative mx-auto w-49 lg:w-80">
+    <motion.div
+      initial={fadeIn ? { opacity: 0, y: 16 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SCREEN}
+      role="img"
+      aria-label={t("home.billAlt")}
+      dir="ltr"
+      className="relative mx-auto w-49 lg:w-80"
+    >
       <motion.img
         layoutId="bill"
+        // Only a screen change may move it, not the flip to right-to-left
+        layoutDependency="home"
         src={imageUrl}
         alt=""
         width={600}
         height={880}
-        style={{ rotate: -3, borderRadius: 10 }}
-        className="block h-auto w-full shadow-[0_24px_48px_-20px_rgba(1,65,28,0.45)]"
+        style={{ rotate: -3 }}
+        className="block rounded-[13px] h-auto w-full shadow-[0_24px_48px_-20px_rgba(1,65,28,0.45)]"
       />
-      <motion.div className="absolute inset-0" style={{ rotate: -3 }} exit={{ opacity: 0 }}>
+      <motion.div
+        className="absolute inset-0"
+        style={{ rotate: -3 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, transition: LENS_IN }}
+        exit={{ opacity: 0, transition: LENS_OUT }}
+      >
         <motion.div
           className="absolute top-0 left-0 aspect-square"
           style={{ width: pct(LENS) }}
@@ -71,7 +98,7 @@ export function LensBill({ imageUrl }: { imageUrl: string }) {
         </motion.div>
       </motion.div>
       <Caption key="caption" textKey={stop.key} />
-    </div>
+    </motion.div>
   );
 }
 
@@ -79,7 +106,9 @@ function Caption({ textKey }: { textKey: StringKey }) {
   const { t } = useLanguage();
   return (
     <motion.div
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: LENS_IN }}
+      exit={{ opacity: 0, transition: LENS_OUT }}
       className="absolute bottom-[3%] left-1/2 flex w-72 -translate-x-1/2 justify-center lg:w-96"
     >
       <AnimatePresence mode="wait" initial={false}>

@@ -23,6 +23,7 @@ export function ChargeAccordion({ bill }: { bill: BillAnalysis }) {
               id={`charge-${i}`}
               charge={charge}
               isOpen={open === i}
+              openRow={open}
               onToggle={() => setOpen((now) => (now === i ? null : i))}
             />
           ))}
@@ -30,6 +31,7 @@ export function ChargeAccordion({ bill }: { bill: BillAnalysis }) {
         {bill.totalPayable !== null ? (
           <motion.p
             layout="position"
+            layoutDependency={open}
             transition={MOVE}
             className="mt-1 flex min-h-14 items-center justify-between gap-3 border-t-2 border-forest text-lg font-bold text-forest"
           >
@@ -46,19 +48,21 @@ interface RowProps {
   id: string;
   charge: Charge;
   isOpen: boolean;
+  /** Rows slide only when this changes, not when the language flips the page */
+  openRow: number | null;
   onToggle: () => void;
 }
 
-function Row({ id, charge, isOpen, onToggle }: RowProps) {
+function Row({ id, charge, isOpen, openRow, onToggle }: RowProps) {
   const { lang } = useLanguage();
   return (
-    <motion.li layout="position" transition={MOVE}>
+    <motion.li layout="position" layoutDependency={openRow} transition={MOVE}>
       <button
         type="button"
         aria-expanded={isOpen}
         aria-controls={id}
         onClick={onToggle}
-        className="flex min-h-13 w-full items-center gap-2.5 text-start"
+        className="flex min-h-13 w-full press-row items-center gap-2.5 text-start"
       >
         <span
           className="size-3 shrink-0 rounded-full"
@@ -70,7 +74,7 @@ function Row({ id, charge, isOpen, onToggle }: RowProps) {
         <span className="num font-semibold"><bdi>{formatNumber(charge.amount)}</bdi></span>
         <ChevronDown
           aria-hidden
-          className={`size-5 shrink-0 text-muted transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+          className={`size-5 shrink-0 text-muted motion-safe:transition-transform motion-safe:duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       <div id={id} hidden={!isOpen}>

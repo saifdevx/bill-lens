@@ -123,7 +123,7 @@ Order of cards, top to bottom:
 
 2. **Summary card** ("In simple words")
    - 2–3 sentence plain-language summary in the current language.
-   - 🔊 **Listen** button → reads the summary (and optionally the flags) aloud.
+   - **Listen** button → reads the summary, then the flag titles (§8.6). The sentence being read is marked.
 
 3. **Where your money went: donut chart**
    - Categories: Energy · Taxes & duties · Adjustments (FPA etc.) · Fixed charges · Arrears · Other.
@@ -212,7 +212,8 @@ These replace the earlier "Step 1 to 4" split. Build only the current checkpoint
 
 - **Checkpoint 1A (done):** project setup, design system (palette, fonts, animated background), English/Urdu with RTL, Home, Analyzing and Results screens with all cards (hero total, summary, donut chart, 12-month trend, red flags, charge accordion, saving tips), sample bill, types, zod schema, deterministic checks.
 - **Checkpoint 1B (done, live Gemini test pending the API key):** camera/upload, image compression, edge function with Gemini streaming, client stream reader with zod validation and retry, minimal error screen.
-- **Checkpoint 2 (later):** voice read-aloud, sound effects, haptics, animation polish, all error states, privacy notes, accessibility and speed pass, README, DEPLOY.md, final PRD checklist.
+- **Checkpoint 2A (done, needs a real-phone check):** voice read-aloud, sound effects, mute, haptics, animation polish.
+- **Checkpoint 2B (later):** all error states, privacy notes, accessibility and speed pass, README, DEPLOY.md, final PRD checklist.
 - **Checkpoint 3 (later, optional):** ask-about-my-bill chat, complaint letter, share card, appliance estimator, bill history, dark mode, PWA, gas and water bills.
 
 ---
@@ -231,7 +232,7 @@ These replace the earlier "Step 1 to 4" split. Build only the current checkpoint
 | `--bg` | `#FAF8F3` | App background (warm off-white) |
 | `--ink` | `#0F1A14` | Body text |
 | `--muted` | `#5B6B63` | Secondary text |
-| `--card` | `rgba(255,255,255,0.72)` | Frosted-glass cards (`backdrop-filter: blur(16px)`) |
+| `--card` | `rgba(255,255,255,0.72)` | Translucent cards. No `backdrop-filter`: only soft gradients sit behind them, so the blur is invisible and slow on cheap phones |
 
 **Donut category colours:** Energy = emerald · Taxes = violet · Adjustments = amber · Fixed = sky · Arrears = coral · Other = muted grey.
 
@@ -257,14 +258,15 @@ Text contrast must meet WCAG AA. Never put white text on amber; use `--forest` t
 ### 8.4 Motion language
 | Interaction | Animation |
 |---|---|
-| Screen change | Fade + 16px slide, 300 ms, `AnimatePresence mode="wait"` |
+| Screen change | Fade + 16px slide, `AnimatePresence mode="wait"`: leaves in 180 ms, arrives in 300 ms |
 | Shared element | The bill thumbnail moves from Home → Analyzing via `layoutId`. The bill itself stays opaque while the rest of Home fades, otherwise the move is invisible |
 | Cards on results | Stagger 80 ms, spring (stiffness 260, damping 24), from y: 24 + opacity 0 |
 | Total amount | Count-up over 1.2 s, ease-out |
 | Donut | Slices draw in sequence as one clockwise sweep, 900 ms total. Built with rotating clipped halves (transform only), not `stroke-dashoffset` |
 | Bars | Grow from 0 height, stagger 50 ms |
-| Primary button | Idle pulse (scale 1 → 1.03, 2 s loop); tap → scale 0.96 |
-| Language switch | Cross-fade text 200 ms; layout direction flips smoothly |
+| Primary button | Idle pulse (scale 1 → 1.03, 2 s loop) |
+| Any button press | Scale 0.96 (wide list rows 0.985), 60 ms down, 220 ms release; one CSS rule. Reduced motion: dims instead |
+| Language switch | Text fades out (100 ms), flips direction while hidden, fades in (180 ms). Background stays still, the switch pill moves at once, nothing slides across the screen |
 | Scan line | Gradient line loops top→bottom over 1.6 s, with a soft glow trail |
 
 - **Respect `prefers-reduced-motion`:** disable the loops, keep instant state changes.
@@ -274,19 +276,23 @@ Text contrast must meet WCAG AA. Never put white text on amber; use `--forest` t
 | Event | Sound |
 |---|---|
 | Button tap | Very short soft click (sine, 2 kHz, 30 ms, very low volume) |
-| Scanning | Quiet low hum with slow pitch wobble, looped until the result arrives |
+| Scanning | Quiet low hum (196 + 294 Hz; phone speakers cannot play lower), pitch wobble once per 1.6 s scan sweep, until the result arrives |
 | Success | Two-note rising chime (e.g. E5 → B5) |
-| Alert flag | Single soft lower tone |
+| Alert flag | Single soft lower tone, once, when the first alert card scrolls into view; waits for the chime to end |
 | Language toggle | Tiny "tick" |
 
+- Muting covers sound effects, not Listen. Sounds also stop while the tab is hidden.
 - Master volume is low (≈0.15). Mute toggle in the top bar, saved in localStorage. **Default: ON**, and sounds only start after the first user gesture (browser autoplay rules).
 
 ### 8.6 Voice (read aloud)
 - Uses `window.speechSynthesis`.
 - Language mapping: EN → `en-US`/`en-GB` (or any `en-*` voice); UR → a voice whose `lang` starts with `ur` (e.g. `ur-PK`).
-- If no Urdu voice exists on the device, show a small toast: "Urdu voice isn't available on this device, so it will be read in English." Then read the English text.
-- Reads: summary → then each flag title. The button shows a "speaking" animated waveform; tap again to stop.
-- Load voices asynchronously (`voiceschanged` event).
+- If no Urdu voice exists on the device, show a short message under the button and **offer** "Listen in English". Never switch language without asking.
+- If the voice does not start, say so and reset the button. If the browser has no speech support, hide the button.
+- Reads: summary → then each flag title, one sentence at a time. The button shows an animated waveform and **Pause**, then **Continue**; **Stop** sits beside it.
+- Pause silences the voice and Continue repeats the current sentence (`speechSynthesis.pause()` does not work on Android).
+- Stops on leaving the screen or switching language; pauses when the tab is hidden.
+- Load voices asynchronously (`voiceschanged` event, waiting at most 1.5 s).
 
 ### 8.7 Accessibility
 - All buttons have labels (both languages). Visible focus rings (emerald).
@@ -454,6 +460,7 @@ Bill Lens/
    │  ├─ checks.ts                 # deterministic flags (§9.5)
    │  ├─ sound.ts                  # Web Audio sound engine
    │  ├─ speech.ts                 # Web Speech wrapper
+   │  ├─ useReadAloud.ts           # listen / pause / continue / stop state
    │  └─ haptics.ts
    ├─ sample/
    │  ├─ sample-bill.svg
@@ -467,8 +474,9 @@ Bill Lens/
    │  ├─ TrendChart.tsx
    │  ├─ FlagCard.tsx
    │  ├─ ChargeAccordion.tsx
-   │  ├─ ListenButton.tsx
-   │  └─ Toast.tsx
+   │  ├─ SoundToggle.tsx
+   │  ├─ SummaryCard.tsx
+   │  └─ ListenButton.tsx
    └─ screens/
       ├─ HomeScreen.tsx
       ├─ AnalyzingScreen.tsx

@@ -3,36 +3,38 @@ import { motion } from "motion/react";
 import { BillPicker } from "../components/BillPicker";
 import { LensBill } from "../components/LensBill";
 import { useLanguage } from "../i18n/LanguageContext";
-import { SCREEN } from "../lib/motion";
+import { screenFade } from "../lib/motion";
+import { canSpeak } from "../lib/speech";
 import { sampleImageUrl } from "../sample";
 
-/** Everything fades on exit except the bill itself, which travels to the next screen. */
-const fade = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -16 },
-  transition: SCREEN,
-};
+const CHIPS = [
+  "home.chip.charges",
+  "home.chip.languages",
+  canSpeak ? "home.chip.listen" : "home.chip.trend",
+] as const;
 
 interface Props {
+  /** The bill is on its way back from the Analyzing screen */
+  hasBill: boolean;
   onPick: (file: File) => void;
   onTrySample: () => void;
 }
 
-export function HomeScreen({ onPick, onTrySample }: Props) {
+/** Everything fades on exit except the bill itself, which travels to the next screen. */
+export function HomeScreen({ hasBill, onPick, onTrySample }: Props) {
   const { t } = useLanguage();
   return (
     <main className="mx-auto grid max-w-5xl gap-x-12 px-5 pt-4 pb-8 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-8">
-      <motion.div {...fade} className="text-center lg:row-start-2 lg:text-start">
+      <motion.div {...screenFade} className="text-center lg:row-start-2 lg:text-start">
         <h1 className="text-3xl font-bold lg:text-5xl">{t("home.headline")}</h1>
         <p className="mt-2 text-lg text-muted lg:mt-4">{t("home.tagline")}</p>
       </motion.div>
 
       <div className="py-6 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-center">
-        <LensBill imageUrl={sampleImageUrl} />
+        <LensBill imageUrl={sampleImageUrl} fadeIn={!hasBill} />
       </div>
 
-      <motion.div {...fade} className="lg:row-start-3 lg:mt-4 lg:max-w-md">
+      <motion.div {...screenFade} className="lg:row-start-3 lg:mt-4 lg:max-w-md">
         <BillPicker onPick={onPick} />
         <button
           type="button"
@@ -47,7 +49,7 @@ export function HomeScreen({ onPick, onTrySample }: Props) {
           {t("home.privacy")}
         </p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
-          {(["home.chip.charges", "home.chip.languages", "home.chip.trend"] as const).map((key) => (
+          {CHIPS.map((key) => (
             <li key={key} className="rounded-full bg-emerald/12 px-3.5 py-1.5 text-sm font-medium text-forest">
               {t(key)}
             </li>
@@ -55,7 +57,7 @@ export function HomeScreen({ onPick, onTrySample }: Props) {
         </ul>
       </motion.div>
 
-      <motion.footer {...fade} className="mt-10 text-center text-sm text-muted lg:col-span-2">
+      <motion.footer {...screenFade} className="mt-10 text-center text-sm text-muted lg:col-span-2">
         <PakistanFlag />
         {t("home.footer")}
         <span className="mt-1 block font-semibold text-violet-ink">{t("home.gemini")}</span>

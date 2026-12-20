@@ -1,8 +1,32 @@
-node_modules
-dist
-.netlify
+# Secrets
 .env
 .env.*
 !.env.example
+
+# Dependencies and builds
+node_modules/
+dist/
+.netlify/
+.vite/
+*.local
+*.tsbuildinfo
+
+# Logs
 *.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
+Thumbs.db
+
+# Tests output
+coverage/
+playwright-report/
+test-results/
+
+# Claude Code local files (keeps the public repo clean for judges)
+.claude/
+skills-lock.json

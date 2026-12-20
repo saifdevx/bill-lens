@@ -40,7 +40,7 @@ export function DonutChart({ bill }: { bill: BillAnalysis }) {
               type="button"
               aria-pressed={selected === row.id}
               onClick={() => setSelected((now) => (now === row.id ? null : row.id))}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-start ${
+              className={`press-row flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-start ${
                 selected === row.id ? "bg-forest/8" : "hover:bg-forest/4"
               }`}
             >
