@@ -15,10 +15,13 @@ export const strings = {
   },
   "home.tagline": { en: "Apna bill, saaf saaf.", ur: "اپنا بل، صاف صاف۔" },
   "home.sample": { en: "Try with a sample bill", ur: "نمونے کا بل آزمائیں" },
-  "home.sampleNote": {
-    en: "It’s a made-up bill, so there’s nothing to upload or sign up for.",
-    ur: "یہ ایک فرضی بل ہے۔ نہ کچھ اپلوڈ کرنا ہے، نہ اکاؤنٹ بنانا ہے۔",
+  "home.scan": { en: "Scan my bill", ur: "میرا بل اسکین کریں" },
+  "home.upload": { en: "Upload photo or PDF", ur: "تصویر یا PDF اپلوڈ کریں" },
+  "home.privacy": {
+    en: "Google Gemini reads your bill. Bill Lens doesn’t keep a copy or show personal details. You can cover your name and address first.",
+    ur: "آپ کا بل گوگل جیمینائی پڑھتا ہے۔ بل لینس نہ اس کی کاپی رکھتا ہے، نہ ذاتی معلومات دکھاتا ہے۔ آپ چاہیں تو پہلے اپنا نام اور پتہ ڈھانپ لیں۔",
   },
+  "home.gemini": { en: "Powered by Gemini", ur: "جیمینائی کی مدد سے" },
   "home.chip.charges": { en: "Every charge explained", ur: "ہر چارج کی وضاحت" },
   "home.chip.languages": { en: "Urdu & English", ur: "اردو اور انگریزی" },
   "home.chip.trend": { en: "12-month trend", ur: "12 ماہ کا رجحان" },
@@ -49,6 +52,11 @@ export const strings = {
     en: "Writing it in simple words…",
     ur: "آسان الفاظ میں لکھا جا رہا ہے…",
   },
+  "analyzing.slow": {
+    en: "Taking a bit longer than usual…",
+    ur: "معمول سے کچھ زیادہ وقت لگ رہا ہے…",
+  },
+  "analyzing.pdf": { en: "PDF bill", ur: "PDF بل" },
   "analyzing.billAlt": { en: "The bill being read", ur: "وہ بل جو پڑھا جا رہا ہے" },
   "analyzing.cancel": { en: "Cancel", ur: "منسوخ کریں" },
 
@@ -62,7 +70,8 @@ export const strings = {
     en: "Some of this bill was hard to read. A clearer photo will give better results.",
     ur: "اس بل کا کچھ حصہ پڑھنا مشکل تھا۔ واضح تصویر سے بہتر نتیجہ ملے گا۔",
   },
-  "results.home": { en: "Back to home", ur: "واپس شروع میں" },
+  "results.scanAnother": { en: "Scan another bill", ur: "دوسرا بل اسکین کریں" },
+  "results.tryYours": { en: "Try your own bill", ur: "اپنا بل آزمائیں" },
   "results.footnote": {
     en: "Bill Lens reads what’s printed on your bill using AI. Always double-check important amounts with your electricity company.",
     ur: "بل لینس مصنوعی ذہانت سے آپ کے بل پر چھپی معلومات پڑھتا ہے۔ اہم رقوم کی تصدیق ہمیشہ اپنی بجلی کمپنی سے کریں۔",
@@ -71,6 +80,73 @@ export const strings = {
     en: "This is a fictional bill with made-up rates. Don’t compare it with your own.",
     ur: "یہ ایک فرضی بل ہے اور اس کے نرخ بھی فرضی ہیں۔ اس کا موازنہ اپنے بل سے نہ کریں۔",
   },
+  "error.tryAgain": { en: "Try again", ur: "دوبارہ کوشش کریں" },
+  "error.chooseAnother": { en: "Choose another photo or PDF", ur: "دوسری تصویر یا PDF منتخب کریں" },
+  "error.home": { en: "Back to home", ur: "واپس شروع میں" },
+  "error.BAD_FILE.title": { en: "We can’t open this file", ur: "یہ فائل نہیں کھل سکی" },
+  "error.BAD_FILE.text": {
+    en: "Please choose a JPG or PNG photo, or a PDF under 4 MB.",
+    ur: "براہِ کرم JPG یا PNG تصویر، یا 4 MB سے چھوٹی PDF منتخب کریں۔",
+  },
+  "error.NOT_BILL.title": { en: "This doesn’t look like a bill", ur: "یہ بل نہیں لگتا" },
+  "error.NOT_BILL.text": {
+    en: "Try a clearer photo that shows the full bill.",
+    ur: "پورے بل کی زیادہ واضح تصویر لے کر دیکھیں۔",
+  },
+  "error.NOT_ELECTRICITY.title": {
+    en: "Only electricity bills for now",
+    ur: "فی الحال صرف بجلی کے بل",
+  },
+  "error.NOT_ELECTRICITY.text": {
+    en: "This looks like a different kind of bill. Bill Lens can’t explain gas or water bills yet.",
+    ur: "یہ کسی اور قسم کا بل لگتا ہے۔ بل لینس ابھی گیس یا پانی کے بل نہیں سمجھا سکتا۔",
+  },
+  "error.UNREADABLE.title": { en: "We couldn’t read this clearly", ur: "بل صاف نہیں پڑھا جا سکا" },
+  "error.UNREADABLE.text": {
+    en: "Try again in good light, with the bill flat and all of it in the photo.",
+    ur: "بل کو سیدھا رکھیں اور اچھی روشنی میں پورے بل کی تصویر لیں۔",
+  },
+  "error.RATE_LIMIT.title": { en: "Bill Lens is very busy", ur: "بل لینس اس وقت بہت مصروف ہے" },
+  "error.RATE_LIMIT.text": {
+    en: "Please try again in a minute, or look at the sample bill.",
+    ur: "ایک منٹ بعد دوبارہ کوشش کریں، یا نمونے کا بل دیکھیں۔",
+  },
+  "error.NETWORK.title": { en: "The connection dropped", ur: "رابطہ ٹوٹ گیا" },
+  "error.NETWORK.text": {
+    en: "Check your internet connection, then try again.",
+    ur: "اپنا انٹرنیٹ کنکشن دیکھیں اور دوبارہ کوشش کریں۔",
+  },
+  "error.SERVER.title": { en: "Something went wrong on our side", ur: "ہماری طرف سے کچھ خرابی ہوئی" },
+  "error.SERVER.text": { en: "Please try again.", ur: "براہِ کرم دوبارہ کوشش کریں۔" },
+
+  "plain.total": { en: "This bill is for {total}.", ur: "یہ بل {total} کا ہے۔" },
+  "plain.due": { en: "Pay it by {date}.", ur: "آخری تاریخ {date} ہے۔" },
+  "plain.units": { en: "It covers {units} units.", ur: "یہ {units} یونٹ کا بل ہے۔" },
+  "plain.energy": {
+    en: "The cost of the electricity you used.",
+    ur: "آپ کی استعمال کردہ بجلی کی قیمت۔",
+  },
+  "plain.tax": {
+    en: "A government tax or duty collected through your bill.",
+    ur: "حکومتی ٹیکس یا ڈیوٹی جو بل کے ذریعے وصول کی جاتی ہے۔",
+  },
+  "plain.adjustment": {
+    en: "A correction to the price of electricity, up or down.",
+    ur: "بجلی کی قیمت میں درستی، جو زیادہ بھی ہو سکتی ہے اور کم بھی۔",
+  },
+  "plain.fixed": {
+    en: "A set charge that doesn’t depend on how much you use.",
+    ur: "مقررہ چارج جو استعمال پر منحصر نہیں ہوتا۔",
+  },
+  "plain.arrears": {
+    en: "An amount carried over from an earlier bill.",
+    ur: "پچھلے بل سے شامل کی گئی رقم۔",
+  },
+  "plain.other": {
+    en: "Another charge printed on your bill. Your electricity company can tell you what it is for.",
+    ur: "آپ کے بل پر درج ایک اور چارج۔ اس کی تفصیل اپنی بجلی کمپنی سے پوچھی جا سکتی ہے۔",
+  },
+
   "summary.title": { en: "In simple words", ur: "آسان الفاظ میں" },
 
   "donut.title": { en: "Where your money went", ur: "آپ کے پیسے کہاں گئے" },

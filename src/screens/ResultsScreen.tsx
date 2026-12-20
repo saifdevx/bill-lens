@@ -1,4 +1,4 @@
-import { House, ScanSearch } from "lucide-react";
+import { ScanLine, ScanSearch } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { ChargeAccordion } from "../components/ChargeAccordion";
@@ -89,8 +89,8 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
       <div className="sticky bottom-0 bg-linear-to-t from-bg via-bg/90 to-transparent px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-[560px]">
           <PrimaryButton onClick={onHome}>
-            <House className="size-5.5" aria-hidden />
-            {t("results.home")}
+            <ScanLine className="size-5.5" aria-hidden />
+            {t(isSample ? "results.tryYours" : "results.scanAnother")}
           </PrimaryButton>
         </div>
       </div>

@@ -1,32 +1,44 @@
+import { FileText } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { StringKey } from "../i18n/strings";
 import { SCREEN } from "../lib/motion";
 
-/** The sample needs about 3 s, so it shows three of the five messages long enough to read. */
+const STEPS: StringKey[] = [
+  "analyzing.1",
+  "analyzing.2",
+  "analyzing.3",
+  "analyzing.4",
+  "analyzing.5",
+];
+const STEP_MS = 1800;
+/** The sample takes 3 s, so it shows three of the five messages long enough to read. */
 const SAMPLE_STEPS: StringKey[] = ["analyzing.1", "analyzing.2", "analyzing.4"];
-const STEP_MS = 1000;
+const SAMPLE_STEP_MS = 1000;
+const SLOW_MS = 25_000;
 
 interface Props {
-  imageUrl: string;
-  onDone: () => void;
+  /** null for a PDF, which is shown as a card */
+  imageUrl: string | null;
+  isSample: boolean;
   onCancel: () => void;
 }
 
-export function AnalyzingScreen({ imageUrl, onDone, onCancel }: Props) {
+export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
   const { t } = useLanguage();
   const [step, setStep] = useState(0);
+  const steps = isSample ? SAMPLE_STEPS : STEPS;
+  const stepMs = isSample ? SAMPLE_STEP_MS : STEP_MS;
+  const isSlow = step * stepMs >= SLOW_MS;
 
   useEffect(() => {
-    const id = setTimeout(() => {
-      if (step < SAMPLE_STEPS.length - 1) setStep(step + 1);
-      else onDone();
-    }, STEP_MS);
-    return () => clearTimeout(id);
-  }, [step, onDone]);
+    if (isSlow) return;
+    const id = setInterval(() => setStep((n) => n + 1), stepMs);
+    return () => clearInterval(id);
+  }, [stepMs, isSlow]);
 
-  const status = SAMPLE_STEPS[step] ?? "analyzing.1";
+  const status = isSlow ? "analyzing.slow" : (steps[step % steps.length] ?? "analyzing.1");
   return (
     <motion.main
       exit={{ opacity: 0, y: -16 }}
@@ -43,16 +55,26 @@ export function AnalyzingScreen({ imageUrl, onDone, onCancel }: Props) {
         >
           <div className="glow size-full rounded-full bg-[radial-gradient(closest-side,rgba(124,92,255,0.6),transparent)]" />
         </motion.div>
-        <motion.img
+        {/* Every bill gets the same frame as the one on Home, so the move between them never distorts */}
+        <motion.div
           layoutId="bill"
-          src={imageUrl}
-          alt={t("analyzing.billAlt")}
-          width={600}
-          height={880}
           style={{ rotate: 0, borderRadius: 16 }}
           transition={{ type: "spring", stiffness: 200, damping: 26 }}
-          className="relative block h-auto w-full shadow-[0_24px_48px_-20px_rgba(91,61,224,0.6)]"
-        />
+          className="relative aspect-[600/880] w-full overflow-hidden bg-white shadow-[0_24px_48px_-20px_rgba(91,61,224,0.6)]"
+        >
+          {imageUrl !== null ? (
+            <img
+              src={imageUrl}
+              alt={t("analyzing.billAlt")}
+              className="size-full object-cover object-top"
+            />
+          ) : (
+            <div className="flex size-full flex-col items-center justify-center gap-3 text-forest">
+              <FileText className="size-16" strokeWidth={1.5} aria-hidden />
+              <span className="text-lg font-semibold">{t("analyzing.pdf")}</span>
+            </div>
+          )}
+        </motion.div>
         <motion.div
           aria-hidden
           initial={{ opacity: 0 }}

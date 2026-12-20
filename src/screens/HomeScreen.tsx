@@ -1,7 +1,7 @@
-import { Sparkles } from "lucide-react";
+import { Lock, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
+import { BillPicker } from "../components/BillPicker";
 import { LensBill } from "../components/LensBill";
-import { PrimaryButton } from "../components/PrimaryButton";
 import { useLanguage } from "../i18n/LanguageContext";
 import { SCREEN } from "../lib/motion";
 import { sampleImageUrl } from "../sample";
@@ -14,7 +14,12 @@ const fade = {
   transition: SCREEN,
 };
 
-export function HomeScreen({ onTrySample }: { onTrySample: () => void }) {
+interface Props {
+  onPick: (file: File) => void;
+  onTrySample: () => void;
+}
+
+export function HomeScreen({ onPick, onTrySample }: Props) {
   const { t } = useLanguage();
   return (
     <main className="mx-auto grid max-w-5xl gap-x-12 px-5 pt-4 pb-8 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-8">
@@ -28,11 +33,19 @@ export function HomeScreen({ onTrySample }: { onTrySample: () => void }) {
       </div>
 
       <motion.div {...fade} className="lg:row-start-3 lg:mt-4 lg:max-w-md">
-        <PrimaryButton pulse onClick={onTrySample}>
-          <Sparkles className="size-5.5 shrink-0" aria-hidden />
+        <BillPicker onPick={onPick} />
+        <button
+          type="button"
+          onClick={onTrySample}
+          className="mt-3 flex min-h-13 w-full items-center justify-center gap-2 rounded-button bg-emerald/14 px-5 font-bold text-forest hover:bg-emerald/22"
+        >
+          <Sparkles className="size-5 shrink-0 text-emerald-ink" aria-hidden />
           {t("home.sample")}
-        </PrimaryButton>
-        <p className="mt-3 text-center text-sm text-muted lg:text-start">{t("home.sampleNote")}</p>
+        </button>
+        <p className="mt-4 flex gap-2 text-sm text-muted">
+          <Lock className="mt-0.5 size-4 shrink-0 rtl:mt-2" aria-hidden />
+          {t("home.privacy")}
+        </p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
           {(["home.chip.charges", "home.chip.languages", "home.chip.trend"] as const).map((key) => (
             <li key={key} className="rounded-full bg-emerald/12 px-3.5 py-1.5 text-sm font-medium text-forest">
@@ -45,6 +58,7 @@ export function HomeScreen({ onTrySample }: { onTrySample: () => void }) {
       <motion.footer {...fade} className="mt-10 text-center text-sm text-muted lg:col-span-2">
         <PakistanFlag />
         {t("home.footer")}
+        <span className="mt-1 block font-semibold text-violet-ink">{t("home.gemini")}</span>
       </motion.footer>
     </main>
   );

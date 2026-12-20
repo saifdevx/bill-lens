@@ -2,15 +2,35 @@
 
 Non-obvious choices, newest checkpoint first.
 
+## Checkpoint 1B
+
+**Gemini request.** Field names come from the live docs, not the PRD's older ones. Sources: [structured output](https://ai.google.dev/gemini-api/docs/generate-content/structured-output), [thinking](https://ai.google.dev/gemini-api/docs/generate-content/thinking), [media resolution](https://ai.google.dev/gemini-api/docs/media-resolution), [Helium notes](https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium), [Netlify limits](https://docs.netlify.com/build/edge-functions/limits/).
+
+**The upload is base64 text, not JSON.** Parsing and rewriting a 4 MB PDF as JSON took about 40 ms of Netlify's 50 ms CPU limit. The function now copies the bytes into Gemini's request. It refuses data containing `"` or `\`, the only characters that could break out of the JSON string.
+
+**Trust checks run in code, not only in the prompt** (PRD §9.7). They cannot recognise a person's name or address in text; only the prompt and the lack of a field for them guard against that. They also check numbers in text, not whether a charge itself was read correctly. The sum check (§9.5) covers that in part.
+
+**A rejected tip or flag disappears silently.** Better a missing tip than an invented amount.
+
+**Retries.** Broken answers, server errors and lost connections get one automatic retry. Rate limits and cancelled requests get none.
+
+**Photos are redrawn before upload.** This shrinks them and removes hidden data such as the location.
+
+**Scan is hidden on laptops**, where browsers ignore the camera option and would only open a file window.
+
+**Netlify CLI is not a project dependency.** It is large and only needed on the owner's machine.
+
+**Local test note.** `netlify dev` gives the function only the variables in `.env`, not those set in the terminal.
+
 ## Checkpoint 1A
 
-**Left out on purpose.** Scan and upload buttons, Listen, sound toggle and the "Listen out loud" chip belong to later checkpoints, so they are absent rather than dead. "Powered by Gemini" and the privacy line about real bills return in 1B, when they become true. The footer GitHub link needs the repo URL. The sample button is Home's primary action until 1B.
+**Left out on purpose.** Scan and upload buttons, Listen, sound toggle and the "Listen out loud" chip belong to later checkpoints, so they are absent rather than dead. "Powered by Gemini" and the privacy line about real bills return in 1B, when they become true. The footer GitHub link needs the repo URL. (1B restored scan, upload and those two lines.)
 
 **Home illustration is a working magnifier.** `LensBill` shows `sample-bill.svg` twice: once as the page, once enlarged inside the lens and moved the opposite way. Lens stops are coordinates on that SVG, so moving its lines means updating `STOPS`.
 
 **Screen change keeps the bill opaque.** Home fades each block itself, not the whole screen. If the wrapper faded, the bill's `layoutId` move to Analyzing would be invisible.
 
-**Analyzing shows three of the five messages for the sample.** Five in 3 seconds cannot be read. 1B should loop all five at 1.8 s and add the "taking longer" line.
+**Analyzing shows three of the five messages for the sample.** Five in 3 seconds cannot be read. Real bills loop all five.
 
 **Donut sweep uses rotating clipped halves.** `stroke-dashoffset` repaints each frame and breaks the transform/opacity-only rule. The plain SVG replaces the clipped copies when the sweep ends.
 
