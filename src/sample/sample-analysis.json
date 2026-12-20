@@ -1,0 +1,212 @@
+{
+  "isBill": true,
+  "billType": "electricity",
+  "provider": "Sample Electric Co.",
+  "currency": "PKR",
+  "billingMonth": "Jul 2026",
+  "dueDate": "12 Aug 2026",
+  "unitsConsumed": 410,
+  "totalPayable": 18954,
+  "payableAfterDueDate": 20785,
+  "charges": [
+    {
+      "label": "Cost of electricity",
+      "amount": 12915,
+      "category": "energy",
+      "explanation": {
+        "en": "The price of the 410 units you used, at Rs 31.50 each. This is the only part that depends directly on how much electricity you use.",
+        "ur": "آپ کے استعمال کردہ 410 یونٹ کی قیمت، فی یونٹ 31.50 روپے۔ یہ وہ حصہ ہے جو براہِ راست آپ کے استعمال پر منحصر ہے۔"
+      }
+    },
+    {
+      "label": "Fixed charges",
+      "amount": 400,
+      "category": "fixed",
+      "explanation": {
+        "en": "A set monthly amount for keeping your connection active. You pay it even if you use very little electricity.",
+        "ur": "کنکشن برقرار رکھنے کی مقررہ ماہانہ رقم۔ بجلی کم استعمال کریں تب بھی یہ ادا کرنی پڑتی ہے۔"
+      }
+    },
+    {
+      "label": "Fuel price adj. (FPA)",
+      "amount": 1148,
+      "category": "adjustment",
+      "explanation": {
+        "en": "Fuel for making electricity cost more than expected, so Rs 2.80 was added for each unit. It changes every month and can also go down.",
+        "ur": "بجلی بنانے کا ایندھن اندازے سے مہنگا پڑا، اس لیے فی یونٹ 2.80 روپے شامل کیے گئے۔ یہ ہر ماہ بدلتا ہے اور کم بھی ہو سکتا ہے۔"
+      }
+    },
+    {
+      "label": "Quarterly tariff adj.",
+      "amount": 615,
+      "category": "adjustment",
+      "explanation": {
+        "en": "A correction to the electricity price that is reviewed every three months. Here it adds Rs 1.50 for each unit.",
+        "ur": "بجلی کی قیمت میں ہر تین ماہ بعد ہونے والی درستی۔ یہاں فی یونٹ 1.50 روپے شامل ہوئے ہیں۔"
+      }
+    },
+    {
+      "label": "Financing surcharge",
+      "amount": 328,
+      "category": "other",
+      "explanation": {
+        "en": "An extra charge of Rs 0.80 per unit that helps pay off the power sector’s debt.",
+        "ur": "فی یونٹ 0.80 روپے کا اضافی چارج، جو بجلی کے شعبے کا قرض اتارنے کے لیے لیا جاتا ہے۔"
+      }
+    },
+    {
+      "label": "Electricity duty",
+      "amount": 194,
+      "category": "tax",
+      "explanation": {
+        "en": "A provincial duty, charged here at 1.5% of the cost of electricity.",
+        "ur": "صوبائی ڈیوٹی، جو یہاں بجلی کی قیمت پر 1.5% کے حساب سے لگی ہے۔"
+      }
+    },
+    {
+      "label": "GST 18%",
+      "amount": 2507,
+      "category": "tax",
+      "explanation": {
+        "en": "General sales tax. It is 18% of your electricity cost, fixed charges and quarterly adjustment.",
+        "ur": "جنرل سیلز ٹیکس۔ یہ بجلی کی قیمت، مقررہ چارجز اور سہ ماہی ایڈجسٹمنٹ پر 18% ہے۔"
+      }
+    },
+    {
+      "label": "GST on FPA",
+      "amount": 207,
+      "category": "tax",
+      "explanation": {
+        "en": "The same 18% sales tax, charged separately on the fuel price adjustment.",
+        "ur": "وہی 18% سیلز ٹیکس، جو فیول پرائس ایڈجسٹمنٹ پر الگ سے لگایا گیا ہے۔"
+      }
+    },
+    {
+      "label": "Arrears",
+      "amount": 640,
+      "category": "arrears",
+      "explanation": {
+        "en": "An amount shown as unpaid from an earlier bill and added to this one.",
+        "ur": "پچھلے بل کی وہ رقم جو واجب الادا دکھائی گئی اور اس بل میں شامل کر دی گئی۔"
+      }
+    }
+  ],
+  "history": [
+    {
+      "month": "Jul 2025",
+      "units": 288,
+      "amount": 13016
+    },
+    {
+      "month": "Aug 2025",
+      "units": 301,
+      "amount": 13584
+    },
+    {
+      "month": "Sep 2025",
+      "units": 262,
+      "amount": 11879
+    },
+    {
+      "month": "Oct 2025",
+      "units": 214,
+      "amount": 9782
+    },
+    {
+      "month": "Nov 2025",
+      "units": 168,
+      "amount": 7772
+    },
+    {
+      "month": "Dec 2025",
+      "units": 152,
+      "amount": 7072
+    },
+    {
+      "month": "Jan 2026",
+      "units": 159,
+      "amount": 7378
+    },
+    {
+      "month": "Feb 2026",
+      "units": 147,
+      "amount": 6854
+    },
+    {
+      "month": "Mar 2026",
+      "units": 165,
+      "amount": 7641
+    },
+    {
+      "month": "Apr 2026",
+      "units": 208,
+      "amount": 9520
+    },
+    {
+      "month": "May 2026",
+      "units": 256,
+      "amount": 11617
+    },
+    {
+      "month": "Jun 2026",
+      "units": 284,
+      "amount": 12841
+    }
+  ],
+  "flags": [
+    {
+      "severity": "warning",
+      "title": {
+        "en": "Units jumped this month",
+        "ur": "اس ماہ یونٹ اچانک بڑھ گئے"
+      },
+      "detail": {
+        "en": "You used 410 units, up from 284 last month.",
+        "ur": "آپ نے 410 یونٹ استعمال کیے، جبکہ پچھلے ماہ 284 تھے۔"
+      },
+      "action": {
+        "en": "Check your meter reading.",
+        "ur": "اپنے میٹر کی ریڈنگ چیک کریں۔"
+      }
+    },
+    {
+      "severity": "info",
+      "title": {
+        "en": "Fuel price added Rs 1,148",
+        "ur": "ایندھن کی قیمت سے 1,148 روپے بڑھے"
+      },
+      "detail": {
+        "en": "The fuel price adjustment (FPA) is not a mistake or a fine. It is applied to every unit you use.",
+        "ur": "فیول پرائس ایڈجسٹمنٹ (FPA) نہ غلطی ہے نہ جرمانہ۔ یہ ہر استعمال شدہ یونٹ پر لگتی ہے۔"
+      },
+      "action": {
+        "en": "You can’t remove it, but using fewer units makes it smaller.",
+        "ur": "اسے ختم نہیں کیا جا سکتا، لیکن کم یونٹ استعمال کرنے سے یہ کم ہو جاتی ہے۔"
+      }
+    }
+  ],
+  "summary": {
+    "en": "Your July bill is Rs 18,954, due by 12 August. The main reason it is high is usage: you used 410 units, compared with 284 in June. Taxes added Rs 2,908, and Rs 640 was carried over from an earlier bill.",
+    "ur": "آپ کا جولائی کا بل 18,954 روپے ہے، جو 12 اگست تک ادا کرنا ہے۔ بل زیادہ ہونے کی بڑی وجہ استعمال ہے: آپ نے 410 یونٹ استعمال کیے، جبکہ جون میں 284 تھے۔ ٹیکسوں سے 2,908 روپے بڑھے اور 640 روپے پچھلے بل کے شامل ہیں۔"
+  },
+  "tips": [
+    {
+      "en": "Your units peak in summer, which usually means cooling. Set the AC to 26°C and run a fan with it.",
+      "ur": "آپ کے یونٹ گرمیوں میں سب سے زیادہ ہوتے ہیں، جس کی وجہ عموماً کولنگ ہے۔ اے سی 26 ڈگری پر رکھیں اور ساتھ پنکھا چلائیں۔"
+    },
+    {
+      "en": "Clean the AC filter every two weeks in hot months. A blocked filter makes it run longer for the same cooling.",
+      "ur": "گرمیوں میں ہر دو ہفتے بعد اے سی کا فلٹر صاف کریں۔ بند فلٹر سے اتنی ہی ٹھنڈک کے لیے اے سی زیادہ دیر چلتا ہے۔"
+    },
+    {
+      "en": "Write down your meter reading once a week. You will spot a jump before the bill arrives.",
+      "ur": "ہفتے میں ایک بار میٹر کی ریڈنگ لکھ لیں۔ بل آنے سے پہلے ہی اضافے کا پتہ چل جائے گا۔"
+    },
+    {
+      "en": "Pay by 12 August. Paying late would cost you Rs 1,831 more.",
+      "ur": "12 اگست تک بل ادا کر دیں۔ دیر کرنے پر 1,831 روپے زیادہ دینے پڑیں گے۔"
+    }
+  ],
+  "confidence": "high",
+  "unreadableFields": []
+}

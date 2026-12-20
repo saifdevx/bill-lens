@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-emerald: #00b37e;
+  --color-forest: #01411c;
+  --color-amber: #ffc233;
+  --color-sky: #3ba4ff;
+  --color-violet: #7c5cff;
+  --color-coral: #ff6b5b;
+  --color-bg: #faf8f3;
+  --color-ink: #0f1a14;
+  --color-muted: #5b6b63;
+  --color-card: rgba(255, 255, 255, 0.72);
+  /* Darker shades for text and icons (WCAG AA on --bg) */
+  --color-emerald-ink: #00704f;
+  --color-sky-ink: #1260ad;
+  --color-coral-ink: #b23426;
+  --color-amber-ink: #855700;
+  --color-violet-ink: #5b3de0;
+
+  --font-display: "Sora", "Noto Nastaliq Urdu", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Nastaliq Urdu", system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --shadow-card: 0 1px 2px rgba(1, 65, 28, 0.05), 0 12px 32px -12px rgba(1, 65, 28, 0.16);
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.15;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1.08;
+}
+
+/* Nastaliq is drawn 1.15x larger and needs tall lines */
+html[lang="ur"] {
+  --text-sm: 1rem;
+  --text-sm--line-height: 2;
+  --text-base: 1.15rem;
+  --text-base--line-height: 2;
+  --text-lg: 1.3rem;
+  --text-lg--line-height: 2;
+  --text-xl: 1.58rem;
+  --text-xl--line-height: 1.9;
+  --text-3xl: 2.1rem;
+  --text-3xl--line-height: 2.15;
+  --text-5xl: 3.2rem;
+  --text-5xl--line-height: 2.1;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-forest);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-emerald);
+    outline-offset: 3px;
+  }
+}
+
+@utility num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@utility glass {
+  background: var(--color-card);
+  border: 1px solid #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+}
+
+/* The total card is a bill with a tear-off stub: notches cut at the tear line */
+@utility ticket-top {
+  border-radius: 24px 24px 0 0;
+  mask:
+    radial-gradient(circle 11px at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+@utility ticket-stub {
+  border-radius: 0 0 24px 24px;
+  mask:
+    radial-gradient(circle 11px at 0 0, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+.blob {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  opacity: 0.25;
+}
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted color-mix(in srgb, var(--color-muted) 45%, transparent);
+  transform: translateY(0.3em);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blob { animation: drift 26s ease-in-out infinite alternate; }
+  .blob:nth-child(2) { animation-duration: 30s; animation-name: drift-back; }
+  .blob:nth-child(3) { animation-duration: 22s; }
+  .cta-pulse { animation: cta-pulse 2s ease-in-out infinite; }
+  .glow { animation: glow 2.4s ease-in-out infinite; }
+  .scan { animation: scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+}
+@keyframes drift { to { transform: translate3d(6rem, 5rem, 0) scale(1.12); } }
+@keyframes drift-back { to { transform: translate3d(-6rem, -4rem, 0) scale(1.1); } }
+/* Not named "pulse": Tailwind ships a keyframe with that name that fades opacity */
+@keyframes cta-pulse { 50% { transform: scale(1.03); } }
+@keyframes glow { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.9; transform: scale(1.06); } }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(0); } }

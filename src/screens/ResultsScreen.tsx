@@ -1,0 +1,109 @@
+import { House, ScanSearch } from "lucide-react";
+import { motion } from "motion/react";
+import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
+import { ChargeAccordion } from "../components/ChargeAccordion";
+import { DonutChart } from "../components/DonutChart";
+import { FlagCard } from "../components/FlagCard";
+import { PrimaryButton } from "../components/PrimaryButton";
+import { SavingTips } from "../components/SavingTips";
+import { TotalCard } from "../components/TotalCard";
+import { TrendChart } from "../components/TrendChart";
+import { useLanguage } from "../i18n/LanguageContext";
+import { analyseUsage, mergeFlags } from "../lib/checks";
+import { SCREEN, rise, stagger } from "../lib/motion";
+import type { BillAnalysis } from "../types";
+
+interface Props {
+  bill: BillAnalysis;
+  isSample: boolean;
+  onHome: () => void;
+}
+
+export function ResultsScreen({ bill, isSample, onHome }: Props) {
+  const { lang, t } = useLanguage();
+  const usage = useMemo(() => analyseUsage(bill), [bill]);
+  const flags = useMemo(() => mergeFlags(bill), [bill]);
+
+  // The button that led here is gone, so move focus to the new content
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+
+  return (
+    <motion.main exit={{ opacity: 0, y: -16 }} transition={SCREEN}>
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        animate="shown"
+        className="mx-auto max-w-[600px] space-y-9 px-5 pt-3 pb-10"
+      >
+        <motion.div variants={rise}>
+          <h1 ref={heading} tabIndex={-1} className="sr-only">{t("results.title")}</h1>
+          <TotalCard bill={bill} isSample={isSample} />
+        </motion.div>
+
+        {bill.confidence === "low" ? (
+          <motion.p variants={rise} className="flex gap-3 rounded-card bg-[#fff1cc] p-5 font-medium">
+            <ScanSearch className="size-6 shrink-0 text-amber-ink" aria-hidden />
+            {t("results.lowConfidence")}
+          </motion.p>
+        ) : null}
+
+        {bill.summary[lang] ? (
+          <Section title={t("summary.title")}>
+            <p className="text-lg">{bill.summary[lang]}</p>
+          </Section>
+        ) : null}
+        {bill.charges.length > 0 ? (
+          <Section title={t("donut.title")}>
+            <DonutChart bill={bill} />
+          </Section>
+        ) : null}
+        <Section title={t("trend.title")}>
+          <TrendChart usage={usage} />
+        </Section>
+        {flags.length > 0 ? (
+          <Section title={t("flags.title")}>
+            <ul className="space-y-3">
+              {flags.map((flag) => (
+                <FlagCard key={flag.title.en} flag={flag} />
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+        {bill.charges.length > 0 ? (
+          <Section title={t("charges.title")}>
+            <ChargeAccordion bill={bill} />
+          </Section>
+        ) : null}
+        {bill.tips.length > 0 ? (
+          <Section title={t("tips.title")}>
+            <SavingTips tips={bill.tips} />
+          </Section>
+        ) : null}
+
+        <motion.p variants={rise} className="text-center text-sm text-muted">
+          {t(isSample ? "results.sampleFootnote" : "results.footnote")}
+        </motion.p>
+      </motion.div>
+
+      <div className="sticky bottom-0 bg-linear-to-t from-bg via-bg/90 to-transparent px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto max-w-[560px]">
+          <PrimaryButton onClick={onHome}>
+            <House className="size-5.5" aria-hidden />
+            {t("results.home")}
+          </PrimaryButton>
+        </div>
+      </div>
+    </motion.main>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <motion.section variants={rise} aria-labelledby={id}>
+      <h2 id={id} className="mb-3 text-xl">{title}</h2>
+      {children}
+    </motion.section>
+  );
+}

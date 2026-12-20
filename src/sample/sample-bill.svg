@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 880" width="600" height="880" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="600" height="880" fill="#FFFFFF" />
+<rect x="0" y="0" width="600" height="84" fill="#01411C" />
+<text x="28" y="40" font-size="23" fill="#FFFFFF" font-weight="700">SAMPLE ELECTRICITY BILL</text>
+<text x="28" y="64" font-size="14" fill="#BFE5D3">Sample Electric Co. (fictional company)</text>
+<path d="M556 22l-18 24h12l-3 18 19-25h-12z" fill="#FFC233"/>
+<text x="28" y="116" font-size="16" fill="#0F1A14" font-weight="700">Sample Consumer</text>
+<text x="28" y="138" font-size="14" fill="#5B6B63">House 12, Street 4, Islamabad (fictional)</text>
+<text x="572" y="116" font-size="14" fill="#0F1A14" text-anchor="end">Billing month: Jul 2026</text>
+<text x="572" y="138" font-size="14" fill="#0F1A14" font-weight="700" text-anchor="end">Due date: 12 Aug 2026</text>
+<rect x="28" y="158" width="544" height="68" fill="#E9F6F0" rx="6"/>
+<text x="44" y="182" font-size="14" fill="#5B6B63">Previous reading</text>
+<text x="44" y="210" font-size="21" fill="#01411C" font-weight="700">18,240</text>
+<text x="220" y="182" font-size="14" fill="#5B6B63">Present reading</text>
+<text x="220" y="210" font-size="21" fill="#01411C" font-weight="700">18,650</text>
+<text x="400" y="182" font-size="14" fill="#5B6B63">Units used</text>
+<text x="400" y="210" font-size="21" fill="#01411C" font-weight="700">410</text>
+<rect x="28" y="246" width="324" height="30" fill="#01411C" />
+<text x="38" y="266" font-size="14" fill="#FFFFFF" font-weight="700">Charge</text>
+<text x="342" y="266" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="end">Rs</text>
+<text x="38" y="300" font-size="15.5" fill="#0F1A14">Cost of electricity</text>
+<text x="342" y="300" font-size="15.5" fill="#0F1A14" text-anchor="end">12,915</text>
+<rect x="28" y="311" width="324" height="32" fill="#F4F7F5" />
+<text x="38" y="332" font-size="15.5" fill="#0F1A14">Fixed charges</text>
+<text x="342" y="332" font-size="15.5" fill="#0F1A14" text-anchor="end">400</text>
+<text x="38" y="364" font-size="15.5" fill="#0F1A14">Fuel price adj. (FPA)</text>
+<text x="342" y="364" font-size="15.5" fill="#0F1A14" text-anchor="end">1,148</text>
+<rect x="28" y="375" width="324" height="32" fill="#F4F7F5" />
+<text x="38" y="396" font-size="15.5" fill="#0F1A14">Quarterly tariff adj.</text>
+<text x="342" y="396" font-size="15.5" fill="#0F1A14" text-anchor="end">615</text>
+<text x="38" y="428" font-size="15.5" fill="#0F1A14">Financing surcharge</text>
+<text x="342" y="428" font-size="15.5" fill="#0F1A14" text-anchor="end">328</text>
+<rect x="28" y="439" width="324" height="32" fill="#F4F7F5" />
+<text x="38" y="460" font-size="15.5" fill="#0F1A14">Electricity duty</text>
+<text x="342" y="460" font-size="15.5" fill="#0F1A14" text-anchor="end">194</text>
+<text x="38" y="492" font-size="15.5" fill="#0F1A14">GST 18%</text>
+<text x="342" y="492" font-size="15.5" fill="#0F1A14" text-anchor="end">2,507</text>
+<rect x="28" y="503" width="324" height="32" fill="#F4F7F5" />
+<text x="38" y="524" font-size="15.5" fill="#0F1A14">GST on FPA</text>
+<text x="342" y="524" font-size="15.5" fill="#0F1A14" text-anchor="end">207</text>
+<text x="38" y="556" font-size="15.5" fill="#0F1A14">Arrears</text>
+<text x="342" y="556" font-size="15.5" fill="#0F1A14" text-anchor="end">640</text>
+<rect x="372" y="246" width="200" height="30" fill="#01411C" />
+<text x="382" y="266" font-size="13" fill="#FFFFFF" font-weight="700">Month</text>
+<text x="490" y="266" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="end">Units</text>
+<text x="562" y="266" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="end">Rs</text>
+<text x="382" y="296" font-size="13" fill="#0F1A14">Jul 2025</text>
+<text x="490" y="296" font-size="13" fill="#0F1A14" text-anchor="end">288</text>
+<text x="562" y="296" font-size="13" fill="#0F1A14" text-anchor="end">13,016</text>
+<rect x="372" y="303" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="320" font-size="13" fill="#0F1A14">Aug 2025</text>
+<text x="490" y="320" font-size="13" fill="#0F1A14" text-anchor="end">301</text>
+<text x="562" y="320" font-size="13" fill="#0F1A14" text-anchor="end">13,584</text>
+<text x="382" y="344" font-size="13" fill="#0F1A14">Sep 2025</text>
+<text x="490" y="344" font-size="13" fill="#0F1A14" text-anchor="end">262</text>
+<text x="562" y="344" font-size="13" fill="#0F1A14" text-anchor="end">11,879</text>
+<rect x="372" y="351" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="368" font-size="13" fill="#0F1A14">Oct 2025</text>
+<text x="490" y="368" font-size="13" fill="#0F1A14" text-anchor="end">214</text>
+<text x="562" y="368" font-size="13" fill="#0F1A14" text-anchor="end">9,782</text>
+<text x="382" y="392" font-size="13" fill="#0F1A14">Nov 2025</text>
+<text x="490" y="392" font-size="13" fill="#0F1A14" text-anchor="end">168</text>
+<text x="562" y="392" font-size="13" fill="#0F1A14" text-anchor="end">7,772</text>
+<rect x="372" y="399" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="416" font-size="13" fill="#0F1A14">Dec 2025</text>
+<text x="490" y="416" font-size="13" fill="#0F1A14" text-anchor="end">152</text>
+<text x="562" y="416" font-size="13" fill="#0F1A14" text-anchor="end">7,072</text>
+<text x="382" y="440" font-size="13" fill="#0F1A14">Jan 2026</text>
+<text x="490" y="440" font-size="13" fill="#0F1A14" text-anchor="end">159</text>
+<text x="562" y="440" font-size="13" fill="#0F1A14" text-anchor="end">7,378</text>
+<rect x="372" y="447" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="464" font-size="13" fill="#0F1A14">Feb 2026</text>
+<text x="490" y="464" font-size="13" fill="#0F1A14" text-anchor="end">147</text>
+<text x="562" y="464" font-size="13" fill="#0F1A14" text-anchor="end">6,854</text>
+<text x="382" y="488" font-size="13" fill="#0F1A14">Mar 2026</text>
+<text x="490" y="488" font-size="13" fill="#0F1A14" text-anchor="end">165</text>
+<text x="562" y="488" font-size="13" fill="#0F1A14" text-anchor="end">7,641</text>
+<rect x="372" y="495" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="512" font-size="13" fill="#0F1A14">Apr 2026</text>
+<text x="490" y="512" font-size="13" fill="#0F1A14" text-anchor="end">208</text>
+<text x="562" y="512" font-size="13" fill="#0F1A14" text-anchor="end">9,520</text>
+<text x="382" y="536" font-size="13" fill="#0F1A14">May 2026</text>
+<text x="490" y="536" font-size="13" fill="#0F1A14" text-anchor="end">256</text>
+<text x="562" y="536" font-size="13" fill="#0F1A14" text-anchor="end">11,617</text>
+<rect x="372" y="543" width="200" height="24" fill="#F4F7F5" />
+<text x="382" y="560" font-size="13" fill="#0F1A14">Jun 2026</text>
+<text x="490" y="560" font-size="13" fill="#0F1A14" text-anchor="end">284</text>
+<text x="562" y="560" font-size="13" fill="#0F1A14" text-anchor="end">12,841</text>
+<rect x="28" y="604" width="544" height="62" fill="#FFF3D1" rx="6"/>
+<text x="44" y="642" font-size="19" fill="#01411C" font-weight="700">Total payable</text>
+<text x="556" y="643" font-size="25" fill="#01411C" font-weight="700" text-anchor="end">Rs 18,954</text>
+<text x="44" y="696" font-size="15" fill="#5B6B63">Payable after due date</text>
+<text x="556" y="696" font-size="17" fill="#0F1A14" font-weight="700" text-anchor="end">Rs 20,785</text>
+<path d="M0 740H600" stroke="#5B6B63" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="28" y="776" font-size="17" fill="#01411C" font-weight="700">Payment slip</text>
+<text x="28" y="802" font-size="14" fill="#5B6B63">Jul 2026, due 12 Aug 2026</text>
+<text x="572" y="784" font-size="21" fill="#01411C" font-weight="700" text-anchor="end">Rs 18,954</text>
+<rect x="28" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="33" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="40" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="48" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="52" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="56" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="66" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="71" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="78" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="84" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="88" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="93" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="100" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="106" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="110" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="116" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="121" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="129" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="139" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="143" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="148" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="153" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="158" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="166" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="174" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="179" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="189" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="195" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="202" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="207" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="212" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="216" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="226" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="234" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="244" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="249" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="253" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="260" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="268" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="273" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="283" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="291" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="296" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="300" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="305" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="309" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="314" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="320" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="324" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="332" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="337" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="342" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="348" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="353" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="363" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="368" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="373" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="378" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="384" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="389" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="394" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="399" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="404" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="410" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="415" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="420" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="424" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="428" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="435" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="442" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="449" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="456" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="466" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="471" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="475" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="481" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="486" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="490" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="498" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="505" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="510" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="517" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="524" y="822" width="5" height="30" fill="#0F1A14" />
+<rect x="531" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="535" y="822" width="3" height="30" fill="#0F1A14" />
+<rect x="541" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="548" y="822" width="2" height="30" fill="#0F1A14" />
+<rect x="552" y="822" width="5" height="30" fill="#0F1A14" />
+<text transform="translate(300 450) rotate(-38)" text-anchor="middle" font-size="58" font-weight="700" fill="#FF6B5B" opacity=".16">SAMPLE · FICTIONAL</text>
+</svg>
