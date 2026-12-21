@@ -1,9 +1,10 @@
-import { BillError } from "./billError";
+import { BillError, type BillErrorCode } from "./billError";
 
 const MAX_SIDE = 1600;
 const TARGET_BYTES = 1_200_000;
 const QUALITIES = [0.82, 0.7, 0.58];
-const MAX_PDF_BYTES = 4 * 1024 * 1024;
+/** Vercel refuses requests over 4.5 MB, and base64 makes a file a third bigger */
+const MAX_PDF_BYTES = 3 * 1024 * 1024;
 
 export interface Upload {
   mimeType: "image/jpeg" | "application/pdf";
@@ -14,9 +15,16 @@ export interface Upload {
 export const isPdf = (file: File): boolean =>
   file.type === "application/pdf" || /\.pdf$/i.test(file.name);
 
+/** Some Android file pickers leave the type empty */
+const isImage = (file: File): boolean =>
+  file.type.startsWith("image/") || (file.type === "" && /\.(jpe?g|png|webp)$/i.test(file.name));
+
 /** Cheap checks that need no decoding, so a wrong file is reported at once */
-export const isAcceptable = (file: File): boolean =>
-  file.size > 0 && (isPdf(file) ? file.size <= MAX_PDF_BYTES : file.type.startsWith("image/"));
+export function fileProblem(file: File): BillErrorCode | null {
+  if (file.size === 0) return "BAD_FILE";
+  if (isPdf(file)) return file.size > MAX_PDF_BYTES ? "TOO_LARGE" : null;
+  return isImage(file) ? null : "BAD_FILE";
+}
 
 export const fitWithin = (width: number, height: number, max = MAX_SIDE) => {
   const scale = Math.min(1, max / Math.max(width, height));
@@ -61,7 +69,8 @@ async function shrink(file: File): Promise<Blob> {
 }
 
 export async function prepareUpload(file: File): Promise<Upload> {
-  if (!isAcceptable(file)) throw new BillError("BAD_FILE");
+  const problem = fileProblem(file);
+  if (problem) throw new BillError(problem);
   if (isPdf(file)) return { mimeType: "application/pdf", data: await toBase64(file) };
   // Decoding fails for damaged files and for formats this browser cannot open
   const jpeg = await shrink(file).catch(() => {

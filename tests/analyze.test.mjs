@@ -11,11 +11,11 @@ let logs = [];
 before(async () => {
   modules = await loadModules();
   edge = (await modules.load("/netlify/edge-functions/analyze.ts")).default;
-  gemini = await modules.load("/netlify/edge-functions/lib/gemini.ts");
+  gemini = await modules.load("/server/gemini.ts");
   client = await modules.load("/src/lib/analyzeBill.ts");
   trust = await modules.load("/src/lib/trust.ts");
   schemas = {
-    gemini: (await modules.load("/netlify/edge-functions/lib/schema.ts")).RESPONSE_SCHEMA,
+    gemini: (await modules.load("/server/schema.ts")).RESPONSE_SCHEMA,
     zod: (await modules.load("/src/lib/billSchema.ts")).billSchema,
   };
   console.error = (...args) => logs.push(args.join(" "));
@@ -30,7 +30,8 @@ afterEach(() => {
 });
 
 const setEnv = (env = { GEMINI_API_KEY: KEY, GEMINI_MODEL: "some-model" }) => {
-  globalThis.Netlify = { env: { get: (name) => env[name] } };
+  // Many calls from one address: the limit has its own tests
+  globalThis.Netlify = { env: { get: (name) => ({ RATE_LIMIT_PER_MINUTE: "0", ...env })[name] } };
 };
 const post = ({ mimeType, data }, headers = {}) =>
   new Request("http://localhost/api/analyze", {
@@ -172,8 +173,8 @@ describe("client", () => {
       [() => reply("{ broken"), "UNREADABLE"],
       [() => reply('{"isBill":true}'), "UNREADABLE"],
       [() => Response.json({ code: "UPSTREAM" }, { status: 502 }), "SERVER"],
-      [() => reply("<html>", { status: 404 }), "SERVER"],
-      [new TypeError("offline"), "NETWORK"],
+      [() => reply("<html>", { status: 404 }), "UNREACHABLE"],
+      [new TypeError("refused"), "UNREACHABLE"],
     ]) {
       const { error, calls } = await run([response]);
       assert.equal(error.code, expected);

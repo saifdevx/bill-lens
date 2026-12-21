@@ -1,6 +1,7 @@
 import { FileText } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { SampleButton } from "../components/SampleButton";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { StringKey } from "../i18n/strings";
 import { SCREEN, screenExit } from "../lib/motion";
@@ -22,10 +23,11 @@ interface Props {
   /** null for a PDF, which is shown as a card */
   imageUrl: string | null;
   isSample: boolean;
+  onTrySample: () => void;
   onCancel: () => void;
 }
 
-export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
+export function AnalyzingScreen({ imageUrl, isSample, onTrySample, onCancel }: Props) {
   const { t } = useLanguage();
   const [step, setStep] = useState(0);
   const steps = isSample ? SAMPLE_STEPS : STEPS;
@@ -109,6 +111,11 @@ export function AnalyzingScreen({ imageUrl, isSample, onCancel }: Props) {
             </motion.p>
           </AnimatePresence>
         </div>
+        {isSlow && !isSample ? (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
+            <SampleButton onClick={onTrySample} />
+          </motion.div>
+        ) : null}
         <button
           type="button"
           onClick={onCancel}

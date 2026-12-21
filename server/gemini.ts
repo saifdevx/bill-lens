@@ -1,7 +1,6 @@
+import type { ErrorCode } from "./errors.ts";
 import { SYSTEM_PROMPT, USER_PROMPT } from "./prompt.ts";
 import { RESPONSE_SCHEMA } from "./schema.ts";
-
-export type ErrorCode = "RATE_LIMIT" | "BAD_INPUT" | "UPSTREAM" | "CONFIG";
 
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 
@@ -34,23 +33,28 @@ function requestBody(mimeType: string, data: Uint8Array[]): Uint8Array<ArrayBuff
   return body;
 }
 
-export const callGemini = (
-  model: string,
-  key: string,
-  mimeType: string,
-  data: Uint8Array[],
-  signal: AbortSignal,
-): Promise<Response> =>
-  fetch(`${API}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+interface Call {
+  model: string;
+  apiKey: string;
+  mimeType: string;
+  data: Uint8Array[];
+  signal: AbortSignal;
+  fetch?: typeof fetch | undefined;
+}
+
+export const callGemini = ({ model, apiKey, mimeType, data, signal, fetch: send = fetch }: Call): Promise<Response> =>
+  send(`${API}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
+    headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
     body: requestBody(mimeType, data),
     signal,
   });
 
 /** Sorts a failed Gemini response into one of our codes. `body` is Gemini's error JSON. */
 export function errorCodeFor(status: number, body: string): ErrorCode {
-  if (status === 429) return "RATE_LIMIT";
+  // The docs name the daily case quota_exceeded; older answers carry a quotaId such as "...PerDay..."
+  if (status === 429) return /quota_exceeded|PerDay/i.test(body) ? "QUOTA" : "RATE_LIMIT";
+  if (status === 408 || status === 504) return "TIMEOUT";
   if (status === 401 || status === 403 || status === 404) return "CONFIG";
   if (status === 400) {
     // A bad key and a bad request format are our mistakes. Anything else is about the file.

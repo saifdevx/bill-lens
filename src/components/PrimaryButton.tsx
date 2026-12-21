@@ -13,7 +13,7 @@ export function PrimaryButton({ children, onClick, pulse = false }: Props) {
       <button
         type="button"
         onClick={onClick}
-        className="flex min-h-15 w-full items-center justify-center gap-2.5 rounded-button bg-amber px-6 text-lg font-bold text-forest shadow-[0_10px_24px_-10px_rgba(180,120,0,0.65),inset_0_1px_0_rgba(255,255,255,0.6)]"
+        className="flex min-h-15 w-full items-center justify-center gap-2.5 rounded-button bg-amber px-6 hover:bg-[#ffcb4d] text-lg font-bold text-forest shadow-[0_10px_24px_-10px_rgba(180,120,0,0.65),inset_0_1px_0_rgba(255,255,255,0.6)]"
       >
         {children}
       </button>

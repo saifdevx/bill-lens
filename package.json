@@ -3,11 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": ">=22.18" },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "mock": "node tests/mock-server.mjs",
+    "server": "node --env-file=.env server/node.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

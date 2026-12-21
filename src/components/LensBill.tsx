@@ -11,6 +11,8 @@ const STOPS: { key: StringKey; x: number; y: number }[] = [
   { key: "lens.gst", x: 0.15, y: 487 / 880 },
 ];
 const STOP_MS = 3000;
+/** Moving content must not run forever (WCAG 2.2.2): two rounds, then it rests on the first stop */
+const ROUNDS = 2;
 /** Lens diameter and magnified bill width, both relative to the bill's width */
 const LENS = 0.72;
 const ZOOM = 2.3;
@@ -34,19 +36,6 @@ interface Props {
 
 export function LensBill({ imageUrl, fadeIn }: Props) {
   const { t } = useLanguage();
-  const reduced = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const stop = STOPS[index] ?? STOPS[0]!;
-
-  useEffect(() => {
-    if (reduced) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % STOPS.length), STOP_MS);
-    return () => clearInterval(id);
-  }, [reduced]);
-
-  const lens = { x: pct(stop.x / LENS - 0.5), y: pct((stop.y * 880) / 600 / LENS - 0.5) };
-  const inner = { x: pct(-stop.x), y: pct(-stop.y) };
-
   return (
     <motion.div
       initial={fadeIn ? { opacity: 0, y: 16 } : false}
@@ -65,9 +54,40 @@ export function LensBill({ imageUrl, fadeIn }: Props) {
         alt=""
         width={600}
         height={880}
+        fetchPriority="high"
         style={{ rotate: -3 }}
         className="block rounded-[13px] h-auto w-full shadow-[0_24px_48px_-20px_rgba(1,65,28,0.45)]"
       />
+      <Lens imageUrl={imageUrl} />
+    </motion.div>
+  );
+}
+
+/**
+ * Its own component, so moving the lens never re-renders the bill above: that one has a
+ * layoutId, and Motion measures the page each time it renders.
+ */
+function Lens({ imageUrl }: { imageUrl: string }) {
+  const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const stop = STOPS[index] ?? STOPS[0]!;
+
+  useEffect(() => {
+    if (reduced) return;
+    let moves = 0;
+    const id = setInterval(() => {
+      moves += 1;
+      setIndex(moves % STOPS.length);
+      if (moves >= ROUNDS * STOPS.length) clearInterval(id);
+    }, STOP_MS);
+    return () => clearInterval(id);
+  }, [reduced]);
+
+  const lens = { x: pct(stop.x / LENS - 0.5), y: pct((stop.y * 880) / 600 / LENS - 0.5) };
+  const inner = { x: pct(-stop.x), y: pct(-stop.y) };
+
+  return (
+    <>
       <motion.div
         className="absolute inset-0"
         style={{ rotate: -3 }}
@@ -98,7 +118,7 @@ export function LensBill({ imageUrl, fadeIn }: Props) {
         </motion.div>
       </motion.div>
       <Caption key="caption" textKey={stop.key} />
-    </motion.div>
+    </>
   );
 }
 

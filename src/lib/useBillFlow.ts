@@ -3,7 +3,7 @@ import { loadSampleAnalysis, sampleImageUrl } from "../sample";
 import type { BillAnalysis } from "../types";
 import { analyzeBill } from "./analyzeBill";
 import { BillError, type BillErrorCode } from "./billError";
-import { isAcceptable, isPdf } from "./compressImage";
+import { fileProblem, isPdf } from "./compressImage";
 import { buzz } from "./haptics";
 import { playSuccess } from "./sound";
 
@@ -50,8 +50,9 @@ export function useBillFlow() {
   const startFile = useCallback(
     async (file: File) => {
       const signal = startJob();
-      if (!isAcceptable(file)) {
-        setScreen({ name: "error", code: "BAD_FILE", file });
+      const problem = fileProblem(file);
+      if (problem) {
+        setScreen({ name: "error", code: problem, file });
         return;
       }
       const imageUrl = isPdf(file) ? null : URL.createObjectURL(file);

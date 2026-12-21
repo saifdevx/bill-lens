@@ -68,6 +68,8 @@ html[lang="ur"] {
     line-height: var(--text-base--line-height);
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
+    /* No double-tap zoom delay; pinch zoom still works */
+    touch-action: manipulation;
   }
   h1, h2 {
     font-family: var(--font-display);

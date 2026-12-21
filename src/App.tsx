@@ -37,15 +37,28 @@ function CurrentScreen({ screen, goHome, startSample, startFile }: ReturnType<ty
       return <HomeScreen hasBill={screen.hasBill} onPick={startFile} onTrySample={startSample} />;
     case "analyzing":
       return (
-        <AnalyzingScreen imageUrl={screen.imageUrl} isSample={screen.isSample} onCancel={goHome} />
+        <AnalyzingScreen
+          imageUrl={screen.imageUrl}
+          isSample={screen.isSample}
+          onTrySample={startSample}
+          onCancel={goHome}
+        />
       );
     case "results":
-      return <ResultsScreen bill={screen.bill} isSample={screen.isSample} onHome={goHome} />;
+      return (
+        <ResultsScreen
+          bill={screen.bill}
+          isSample={screen.isSample}
+          onTrySample={startSample}
+          onHome={goHome}
+        />
+      );
     case "error":
       return (
         <ErrorScreen
           code={screen.code}
           onRetry={() => startFile(screen.file)}
+          onPick={startFile}
           onTrySample={startSample}
           onHome={goHome}
         />

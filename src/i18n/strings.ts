@@ -21,8 +21,8 @@ export const strings = {
   "home.scan": { en: "Scan my bill", ur: "میرا بل اسکین کریں" },
   "home.upload": { en: "Upload photo or PDF", ur: "تصویر یا PDF اپلوڈ کریں" },
   "home.privacy": {
-    en: "Google Gemini reads your bill. Bill Lens doesn’t keep a copy or show personal details. You can cover your name and address first.",
-    ur: "آپ کا بل گوگل جیمینائی پڑھتا ہے۔ بل لینس نہ اس کی کاپی رکھتا ہے، نہ ذاتی معلومات دکھاتا ہے۔ آپ چاہیں تو پہلے اپنا نام اور پتہ ڈھانپ لیں۔",
+    en: "Google Gemini reads your bill. Bill Lens doesn’t store it, but Google may use it to improve its products. Please cover your name, address and reference number first.",
+    ur: "آپ کا بل گوگل جیمینائی پڑھتا ہے۔ بل لینس اسے محفوظ نہیں کرتا، لیکن گوگل اسے اپنی سروسز بہتر بنانے کے لیے استعمال کر سکتا ہے۔ براہِ کرم پہلے اپنا نام، پتہ اور ریفرنس نمبر ڈھانپ لیں۔",
   },
   "home.gemini": { en: "Powered by Gemini", ur: "جیمینائی کی مدد سے" },
   "home.chip.charges": { en: "Every charge explained", ur: "ہر چارج کی وضاحت" },
@@ -74,6 +74,7 @@ export const strings = {
     en: "Some of this bill was hard to read. A clearer photo will give better results.",
     ur: "اس بل کا کچھ حصہ پڑھنا مشکل تھا۔ واضح تصویر سے بہتر نتیجہ ملے گا۔",
   },
+  "results.newPhoto": { en: "Try another photo", ur: "دوسری تصویر آزمائیں" },
   "results.scanAnother": { en: "Scan another bill", ur: "دوسرا بل اسکین کریں" },
   "results.tryYours": { en: "Try your own bill", ur: "اپنا بل آزمائیں" },
   "results.footnote": {
@@ -85,22 +86,23 @@ export const strings = {
     ur: "یہ ایک فرضی بل ہے اور اس کے نرخ بھی فرضی ہیں۔ اس کا موازنہ اپنے بل سے نہ کریں۔",
   },
   "error.tryAgain": { en: "Try again", ur: "دوبارہ کوشش کریں" },
-  "error.chooseAnother": { en: "Choose another photo or PDF", ur: "دوسری تصویر یا PDF منتخب کریں" },
   "error.home": { en: "Back to home", ur: "واپس شروع میں" },
   "error.BAD_FILE.title": { en: "We can’t open this file", ur: "یہ فائل نہیں کھل سکی" },
   "error.BAD_FILE.text": {
-    en: "Please choose a JPG or PNG photo, or a PDF under 4 MB.",
-    ur: "براہِ کرم JPG یا PNG تصویر، یا 4 MB سے چھوٹی PDF منتخب کریں۔",
+    en: "Please choose a JPG or PNG photo, or a PDF.",
+    ur: "براہِ کرم JPG یا PNG تصویر، یا PDF منتخب کریں۔",
+  },
+  "error.TOO_LARGE.title": { en: "This PDF is too big", ur: "یہ PDF بہت بڑی ہے" },
+  "error.TOO_LARGE.text": {
+    en: "Please choose a PDF under 3 MB, or take a photo of the bill instead.",
+    ur: "3 MB سے چھوٹی PDF منتخب کریں، یا بل کی تصویر لے لیں۔",
   },
   "error.NOT_BILL.title": { en: "This doesn’t look like a bill", ur: "یہ بل نہیں لگتا" },
   "error.NOT_BILL.text": {
     en: "Try a clearer photo that shows the full bill.",
     ur: "پورے بل کی زیادہ واضح تصویر لے کر دیکھیں۔",
   },
-  "error.NOT_ELECTRICITY.title": {
-    en: "Only electricity bills for now",
-    ur: "فی الحال صرف بجلی کے بل",
-  },
+  "error.NOT_ELECTRICITY.title": { en: "Only electricity bills for now", ur: "فی الحال صرف بجلی کے بل" },
   "error.NOT_ELECTRICITY.text": {
     en: "This looks like a different kind of bill. Bill Lens can’t explain gas or water bills yet.",
     ur: "یہ کسی اور قسم کا بل لگتا ہے۔ بل لینس ابھی گیس یا پانی کے بل نہیں سمجھا سکتا۔",
@@ -115,13 +117,36 @@ export const strings = {
     en: "Please try again in a minute, or look at the sample bill.",
     ur: "ایک منٹ بعد دوبارہ کوشش کریں، یا نمونے کا بل دیکھیں۔",
   },
-  "error.NETWORK.title": { en: "The connection dropped", ur: "رابطہ ٹوٹ گیا" },
-  "error.NETWORK.text": {
-    en: "Check your internet connection, then try again.",
-    ur: "اپنا انٹرنیٹ کنکشن دیکھیں اور دوبارہ کوشش کریں۔",
+  "error.QUOTA.title": { en: "That’s all for today", ur: "آج کی حد پوری ہو گئی" },
+  "error.QUOTA.text": {
+    en: "Bill Lens has read as many bills as it can today. Come back tomorrow, or look at the sample bill.",
+    ur: "بل لینس آج جتنے بل پڑھ سکتا تھا، پڑھ چکا ہے۔ کل دوبارہ آئیں، یا نمونے کا بل دیکھیں۔",
+  },
+  "error.OFFLINE.title": { en: "You’re offline", ur: "آپ کا انٹرنیٹ بند ہے" },
+  "error.OFFLINE.text": {
+    en: "Turn on Wi-Fi or mobile data, then try again. The sample bill works without internet.",
+    ur: "وائی فائی یا موبائل ڈیٹا آن کریں اور دوبارہ کوشش کریں۔ نمونے کا بل انٹرنیٹ کے بغیر بھی چلتا ہے۔",
+  },
+  "error.UNREACHABLE.title": { en: "We can’t reach Bill Lens", ur: "بل لینس سے رابطہ نہیں ہو رہا" },
+  "error.UNREACHABLE.text": {
+    en: "Our server isn’t answering. It may be down for a moment, or your connection may be weak. Please try again.",
+    ur: "ہمارا سرور جواب نہیں دے رہا۔ ہو سکتا ہے وہ کچھ دیر کے لیے بند ہو، یا آپ کا انٹرنیٹ کمزور ہو۔ براہِ کرم دوبارہ کوشش کریں۔",
+  },
+  "error.TIMEOUT.title": { en: "This is taking too long", ur: "بہت زیادہ وقت لگ رہا ہے" },
+  "error.TIMEOUT.text": {
+    en: "We stopped waiting for an answer. Please try again, or look at the sample bill.",
+    ur: "جواب بہت دیر تک نہیں آیا، اس لیے ہم نے انتظار ختم کر دیا۔ دوبارہ کوشش کریں، یا نمونے کا بل دیکھیں۔",
+  },
+  "error.INTERRUPTED.title": { en: "The answer stopped halfway", ur: "جواب درمیان میں رک گیا" },
+  "error.INTERRUPTED.text": {
+    en: "This can happen on a weak connection. Please try again.",
+    ur: "کمزور انٹرنیٹ پر ایسا ہو سکتا ہے۔ براہِ کرم دوبارہ کوشش کریں۔",
   },
   "error.SERVER.title": { en: "Something went wrong on our side", ur: "ہماری طرف سے کچھ خرابی ہوئی" },
-  "error.SERVER.text": { en: "Please try again.", ur: "براہِ کرم دوبارہ کوشش کریں۔" },
+  "error.SERVER.text": {
+    en: "Please try again.",
+    ur: "براہِ کرم دوبارہ کوشش کریں۔",
+  },
 
   "plain.total": { en: "This bill is for {total}.", ur: "یہ بل {total} کا ہے۔" },
   "plain.due": { en: "Pay it by {date}.", ur: "آخری تاریخ {date} ہے۔" },

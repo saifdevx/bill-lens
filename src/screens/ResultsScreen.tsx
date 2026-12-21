@@ -1,9 +1,10 @@
-import { ScanLine, ScanSearch } from "lucide-react";
+import { ScanLine } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { ChargeAccordion } from "../components/ChargeAccordion";
 import { DonutChart } from "../components/DonutChart";
 import { FlagCard } from "../components/FlagCard";
+import { LowConfidence } from "../components/LowConfidence";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SavingTips } from "../components/SavingTips";
 import { SummaryCard } from "../components/SummaryCard";
@@ -18,10 +19,11 @@ import type { BillAnalysis } from "../types";
 interface Props {
   bill: BillAnalysis;
   isSample: boolean;
+  onTrySample: () => void;
   onHome: () => void;
 }
 
-export function ResultsScreen({ bill, isSample, onHome }: Props) {
+export function ResultsScreen({ bill, isSample, onTrySample, onHome }: Props) {
   const { lang, t } = useLanguage();
   const usage = useMemo(() => analyseUsage(bill), [bill]);
   const flags = useMemo(() => mergeFlags(bill), [bill]);
@@ -44,10 +46,9 @@ export function ResultsScreen({ bill, isSample, onHome }: Props) {
         </motion.div>
 
         {bill.confidence === "low" ? (
-          <motion.p variants={rise} className="flex gap-3 rounded-card bg-[#fff1cc] p-5 font-medium">
-            <ScanSearch className="size-6 shrink-0 text-amber-ink" aria-hidden />
-            {t("results.lowConfidence")}
-          </motion.p>
+          <motion.div variants={rise}>
+            <LowConfidence onRetry={onHome} onTrySample={onTrySample} />
+          </motion.div>
         ) : null}
 
         {bill.summary[lang] ? (

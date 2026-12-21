@@ -1,7 +1,8 @@
-import { Lock, Sparkles } from "lucide-react";
+import { Lock } from "lucide-react";
 import { motion } from "motion/react";
 import { BillPicker } from "../components/BillPicker";
 import { LensBill } from "../components/LensBill";
+import { SampleButton } from "../components/SampleButton";
 import { useLanguage } from "../i18n/LanguageContext";
 import { screenFade } from "../lib/motion";
 import { canSpeak } from "../lib/speech";
@@ -36,14 +37,9 @@ export function HomeScreen({ hasBill, onPick, onTrySample }: Props) {
 
       <motion.div {...screenFade} className="lg:row-start-3 lg:mt-4 lg:max-w-md">
         <BillPicker onPick={onPick} />
-        <button
-          type="button"
-          onClick={onTrySample}
-          className="mt-3 flex min-h-13 w-full items-center justify-center gap-2 rounded-button bg-emerald/14 px-5 font-bold text-forest hover:bg-emerald/22"
-        >
-          <Sparkles className="size-5 shrink-0 text-emerald-ink" aria-hidden />
-          {t("home.sample")}
-        </button>
+        <div className="mt-3">
+          <SampleButton onClick={onTrySample} />
+        </div>
         <p className="mt-4 flex gap-2 text-sm text-muted">
           <Lock className="mt-0.5 size-4 shrink-0 rtl:mt-2" aria-hidden />
           {t("home.privacy")}

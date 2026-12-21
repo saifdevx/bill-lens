@@ -12,10 +12,10 @@ const LANGUAGES: { id: Lang; label: string; className: string }[] = [
 export function TopBar() {
   const { chosen, setLang, t } = useLanguage();
   return (
-    <header className="mx-auto flex max-w-5xl items-center justify-between px-5 pt-4 pb-2">
+    <header className="mx-auto flex max-w-5xl items-center justify-between pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-2 pl-[max(1.25rem,env(safe-area-inset-left))]">
       <div className="flex items-center gap-2.5">
         <Logo className="size-10" />
-        <span className="font-display text-lg font-bold text-forest">{t("app.name")}</span>
+        <span translate="no" className="font-display text-lg font-bold text-forest">{t("app.name")}</span>
       </div>
       <div className="flex items-center gap-1.5">
         <SoundToggle />
