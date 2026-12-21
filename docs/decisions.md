@@ -2,6 +2,30 @@
 
 Non-obvious choices, newest checkpoint first.
 
+## Checkpoint 2B
+
+**One backend, three adapters.** `server/` never reads the environment and uses only web standards. We tested what the docs left open: Netlify bundles a module outside its functions folder, and Vercel's builder rewrites the `.ts` imports. `server/node.mjs` is plain JavaScript, because typed Node code would need the `@types/node` package.
+
+**The function's path moved out of `netlify.toml`.** Netlify reads a rate limit only from the function's own `config`.
+
+**PDF limit is 3 MB, not 4.** Vercel refuses requests over 4.5 MB, and base64 makes a file a third bigger. One limit for every host keeps the error text true everywhere. The server still accepts 4 MB.
+
+**Rate limit counts in memory.** A shared count needs a database. DEPLOY.md lists the gaps and the host's own limits. The default is 10 a minute, because many Pakistani mobile users can share one address.
+
+**"Unreachable" is its own error.** It covers a refused connection, a gateway error without our error code, and a web page where JSON should be, which is what a static host returns when no backend runs. A blocked CORS request looks the same to a browser, so the server log is where to check that.
+
+**Timeouts are not retried automatically.** That would mean a second long wait. The first wait is 90 s, because sending a photo on a slow connection counts towards it.
+
+**The privacy note says Google may use the bill.** The free Gemini tier allows it, so "we don't keep a copy" alone would mislead.
+
+**Fonts load without blocking the page.** Fallback faces in `index.css` are sized to match, so text does not jump. The numbers come from measuring the same text in both fonts. They cover Latin letters only: Arial also has Urdu letters, and without that limit it replaced Nastaliq.
+
+**The magnifier rests after two rounds** (WCAG 2.2.2), and it is a separate component so that Motion does not measure the page on every move. This took Lighthouse's blocking time from 1,130 ms to between 0 and 880 ms across runs.
+
+**Results are not lazy-loaded.** It would save a few kB, but the sample bill would then need the network once more.
+
+**Known gap: Android's back button** leaves the app. It is listed in MOBILE-PLAN.md to fix before wrapping.
+
 ## Checkpoint 2A
 
 **Mute does not silence Listen.** Mute is for sounds the app makes by itself. Tapping Listen is a request to hear something.

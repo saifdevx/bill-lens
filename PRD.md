@@ -65,8 +65,9 @@ Primary device: **Android phone, mid-range, sometimes on slow mobile data.** Des
 | Icons | **lucide-react** | |
 | Fonts | Google Fonts: **Sora** (display), **Plus Jakarta Sans** (body), **Noto Nastaliq Urdu** (Urdu) | |
 | AI | **Gemini API** (Flash model, free tier) via REST, **streaming** | Model ID from env var |
-| Backend | **Netlify Edge Function** at `/api/analyze` | Runs on Deno, streams the response (see §11) |
-| Hosting | **Netlify** | `netlify.toml` config |
+| Backend | **One shared core** (`server/`) at `/api/analyze`, behind thin host adapters | Netlify Edge Function (primary), Vercel Function, plain Node server with a Dockerfile (see §11) |
+| Hosting | **Netlify** (primary) or **Vercel** | `netlify.toml`, `vercel.json` |
+| API address | `VITE_API_BASE_URL` | Public. Empty means the same website. Needed when the app runs inside a store wrapper |
 | Voice | **Web Speech API** (`speechSynthesis`) | Free, on-device |
 | Sound FX | **Web Audio API** | Generated in code, no audio files |
 | Storage | `localStorage` only (language, mute setting) | No database |
@@ -95,7 +96,7 @@ Primary device: **Android phone, mid-range, sometimes on slow mobile data.** Des
 - **Secondary button:** ⬆️ "Upload photo or PDF" (`accept="image/*,application/pdf"`).
 - **Tertiary link-button (very visible):** ✨ "Try with a sample bill" → loads the built-in sample (see §10).
 - **Three small feature chips:** "Every charge explained" · "Urdu & English" · "Listen out loud".
-- **Privacy line:** 🔒 "Google Gemini reads your bill. Bill Lens doesn't keep a copy or show personal details. You can cover your name and address first."
+- **Privacy line:** 🔒 "Google Gemini reads your bill. Bill Lens doesn't store it, but Google may use it to improve its products. Please cover your name, address and reference number first."
 - **Footer:** "Built in Pakistan 🇵🇰 for DevFest 2026 · GDG Cloud Islamabad" + GitHub link + "Powered by Gemini".
 
 ### 6.2 Analyzing screen
@@ -110,7 +111,7 @@ Primary device: **Android phone, mid-range, sometimes on slow mobile data.** Des
 - A soft **violet "AI thinking" glow** pulses behind the frame.
 - **Sound:** a quiet scanning hum while waiting (if sound on).
 - **Cancel** button (small, ghost style).
-- If streaming takes more than 25 s, show: "Taking a bit longer than usual…"
+- If streaming takes more than 25 s, show: "Taking a bit longer than usual…" and offer the sample bill.
 
 ### 6.3 Results screen (scrollable, cards slide in with a stagger)
 Order of cards, top to bottom:
@@ -157,12 +158,21 @@ Order of cards, top to bottom:
 ### 6.4 Error states (friendly, bilingual, with an illustration/icon and a retry button)
 | Case | Message |
 |---|---|
-| Not a bill | "This doesn't look like a utility bill. Try a clearer photo of the full bill." |
-| Blurry/unreadable | "We couldn't read this clearly. Try again in good light, with the whole bill in frame." |
-| File too big / wrong type | "Please upload a JPG, PNG or PDF under 4 MB." |
-| Rate limit (HTTP 429 from Gemini) | "Bill Lens is very busy right now. Please try again in a minute, or try the sample bill." |
-| Network / server error | "Something went wrong on our side. Please try again." |
-| Missing API key (server) | Developer-facing message in console; user sees the generic error |
+| Not a bill | "This doesn't look like a bill. Try a clearer photo that shows the full bill." |
+| Gas or water bill | "Only electricity bills for now." |
+| Blurry/unreadable | "We couldn't read this clearly. Try again in good light, with the bill flat and all of it in the photo." |
+| Wrong type or damaged file | "We can't open this file. Please choose a JPG or PNG photo, or a PDF." |
+| PDF too big | "Please choose a PDF under 3 MB, or take a photo of the bill instead." |
+| Rate limit (Gemini or our own) | "Bill Lens is very busy. Please try again in a minute, or look at the sample bill." |
+| Gemini's daily quota used up | "That's all for today." |
+| No internet on the device | "You're offline. The sample bill works without internet." |
+| Server unreachable or not running | "We can't reach Bill Lens. Our server isn't answering." |
+| Too slow | "This is taking too long." |
+| Answer cut off | "The answer stopped halfway." |
+| Server error, missing API key | "Something went wrong on our side." A missing key is explained only in the server log and console |
+| Low confidence | Results are shown, under a banner with "Try another photo" and the sample |
+
+If the file is the problem, the screen offers scan and upload directly. Otherwise "Try again" sends the same file.
 
 Every error screen also offers **"Try the sample bill"** so judges are never stuck.
 
@@ -211,9 +221,9 @@ Every error screen also offers **"Try the sample bill"** so judges are never stu
 These replace the earlier "Step 1 to 4" split. Build only the current checkpoint. A control that belongs to a later checkpoint is left out until then; never show a dead control.
 
 - **Checkpoint 1A (done):** project setup, design system (palette, fonts, animated background), English/Urdu with RTL, Home, Analyzing and Results screens with all cards (hero total, summary, donut chart, 12-month trend, red flags, charge accordion, saving tips), sample bill, types, zod schema, deterministic checks.
-- **Checkpoint 1B (done, live Gemini test pending the API key):** camera/upload, image compression, edge function with Gemini streaming, client stream reader with zod validation and retry, minimal error screen.
+- **Checkpoint 1B (done):** camera/upload, image compression, edge function with Gemini streaming, client stream reader with zod validation and retry, minimal error screen.
 - **Checkpoint 2A (done, needs a real-phone check):** voice read-aloud, sound effects, mute, haptics, animation polish.
-- **Checkpoint 2B (later):** all error states, privacy notes, accessibility and speed pass, README, DEPLOY.md, final PRD checklist.
+- **Checkpoint 2B (done, needs a real-phone check):** all error states, privacy notes, accessibility and speed pass, README, DEPLOY.md, final PRD checklist.
 - **Checkpoint 3 (later, optional):** ask-about-my-bill chat, complaint letter, share card, appliance estimator, bill history, dark mode, PWA, gas and water bills.
 
 ---
@@ -304,23 +314,23 @@ Text contrast must meet WCAG AA. Never put white text on amber; use `--forest` t
 ## 9. AI design (Gemini)
 
 ### 9.1 Request
-- **Endpoint:** `POST /api/analyze` (Netlify Edge Function).
+- **Endpoint:** `POST /api/analyze`, at `VITE_API_BASE_URL` or the same website.
 - **Body:** the file as plain base64 text. Its type goes in the `x-bill-type` header: `image/jpeg`, `image/png` or `application/pdf`. (Not JSON: parsing megabytes of JSON used most of Netlify's 50 ms CPU limit. No language field: every answer contains both languages.)
-- The client compresses images before upload: longest side max **1600 px**, JPEG quality **0.82**, target under **~1.2 MB**. PDFs are sent as-is (max 4 MB).
-- The edge function validates the mime type and size (reject over 5.6 million base64 characters, which is a 4 MB file) and returns 400 or 413 with an error code. It also rejects requests sent from other websites.
+- The client compresses images before upload: longest side max **1600 px**, JPEG quality **0.82**, target under **~1.2 MB**. PDFs are sent as-is (max **3 MB**, because Vercel refuses requests over 4.5 MB and base64 adds a third).
+- The server validates the mime type and size (reject over 5.6 million base64 characters, which is a 4 MB file) and returns 400 or 413 with an error code. It rejects other websites unless they are in `ALLOWED_ORIGINS`, and allows 10 bills a minute per visitor (`RATE_LIMIT_PER_MINUTE`).
 
 ### 9.2 Gemini call
 - REST, streaming: `POST https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`
-- Header: `x-goog-api-key: ${GEMINI_API_KEY}` (read with `Netlify.env.get`, never exposed to the client).
+- Header: `x-goog-api-key: ${GEMINI_API_KEY}` (read by the host adapter, never exposed to the client).
 - `generationConfig` (checked against the Gemini docs on 21 Dec 2026):
   - `responseFormat: { text: { mimeType: "APPLICATION_JSON", schema } }`, with a JSON Schema matching §9.4
   - `thinkingConfig: { thinkingLevel: "low" }`. `minimal` is faster, but some current models reject it.
   - `mediaResolution: "MEDIA_RESOLUTION_HIGH"`, because PDFs otherwise get half the detail
   - No `temperature`: current models ignore it, and Google says to remove it.
 - **Model:** read from env `GEMINI_MODEL`. `gemini-helium` is the current fast model with a free tier. The "Flash" names are now the previous generation.
-- If Gemini has not answered within 35 s, return `UPSTREAM` (Netlify cuts the request at 40 s).
+- If Gemini has not answered within 35 s, return `TIMEOUT` (Netlify cuts the request at 40 s).
 - The stream fails unless Gemini reports a normal finish, so a cut-off answer never looks complete.
-- The edge function pipes the SSE stream to the client, forwarding **only the text parts** as plain text chunks. The client concatenates the chunks and `JSON.parse`s the full text at the end. On a Gemini error, the function returns a JSON error with `code` (`RATE_LIMIT`, `BAD_INPUT`, `UPSTREAM`, `CONFIG`).
+- The server pipes the SSE stream to the client, forwarding **only the text parts** as plain text chunks. The client concatenates the chunks and `JSON.parse`s the full text at the end. On a Gemini error, the function returns a JSON error with `code` (`RATE_LIMIT`, `QUOTA`, `BAD_INPUT`, `TOO_LARGE`, `TIMEOUT`, `UPSTREAM`, `CONFIG`, `FORBIDDEN`).
 
 ### 9.3 System prompt
 The live version is `netlify/edge-functions/lib/prompt.ts`. Keep this copy in step with it.
@@ -405,7 +415,7 @@ Bilingual text for these flags lives in the i18n dictionary, not in the AI outpu
 ### 9.6 Validation
 - Validate the parsed JSON with **zod** on the client. If validation fails, retry once automatically, then show the "unreadable" error.
 - Treat missing optional fields gracefully: hide those UI parts, don't crash.
-- Server and network errors also get one automatic retry. Rate limits do not.
+- Server and network errors also get one automatic retry. Rate limits, a used-up quota, timeouts, files that are too large and being offline do not.
 - Gas and water bills get a friendly "only electricity bills for now" message until Checkpoint 3.
 
 ### 9.7 Trust checks (`src/lib/trust.ts`, run on every AI result)
@@ -430,22 +440,25 @@ Bilingual text for these flags lives in the i18n dictionary, not in the AI outpu
 Bill Lens/
 ├─ CLAUDE.md
 ├─ PRD.md
-├─ PROMPTS.md
-├─ README.md
-├─ netlify.toml
+├─ README.md, DEPLOY.md, MOBILE-PLAN.md, PRIVACY.md
+├─ netlify.toml, vercel.json
+├─ Dockerfile, .dockerignore       # plain Node backend
 ├─ .env.example
 ├─ .gitignore                      # includes .env, node_modules, dist, .netlify
 ├─ index.html
 ├─ package.json
-├─ public/
-│  ├─ favicon.svg
-│  └─ og-image.png                 # 1200×630 social preview (Phase 1 polish)
-├─ netlify/
-│  └─ edge-functions/
-│     ├─ analyze.ts                # POST /api/analyze (streaming)
-│     └─ lib/
-│        ├─ prompt.ts              # system prompt
-│        └─ schema.ts              # Gemini response schema
+├─ public/                         # favicon.svg, robots.txt
+├─ docs/                           # decisions.md, progress.md
+├─ server/                         # the whole backend: standard Request, Response, fetch only
+│  ├─ analyze.ts                   # handleAnalyze(request, { settings, visitor })
+│  ├─ gemini.ts                    # request building, stream handling, error codes
+│  ├─ prompt.ts, schema.ts         # system prompt, Gemini response schema
+│  ├─ guard.ts                     # allowed origins, preflight, rate limit
+│  ├─ settings.ts, errors.ts
+│  └─ node.mjs                     # adapter: plain Node server
+├─ netlify/edge-functions/analyze.ts   # adapter: Netlify (path and Netlify's own rate limit)
+├─ api/analyze.ts                  # adapter: Vercel
+├─ tests/                          # client, backend, adapters, mock server
 └─ src/
    ├─ main.tsx
    ├─ App.tsx                      # screen state machine + AnimatePresence
@@ -490,37 +503,29 @@ Bill Lens/
   command = "npm run build"
   publish = "dist"
 
-[[edge_functions]]
-  path = "/api/analyze"
-  function = "analyze"
-
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 ```
-(Alternatively, declare the path inside the function with `export const config = { path: "/api/analyze" }`. Use one method, not both.)
+The path `/api/analyze` is declared inside the function with `export const config`, because Netlify only reads a rate limit from there.
 
-### `.env.example`
-```
-# Get a free key at https://aistudio.google.com → Get API key
-GEMINI_API_KEY=your_key_here
-# Current free-tier Flash model ID. Check AI Studio / Gemini docs and update.
-GEMINI_MODEL=gemini-helium
-```
+### Environment variables
+`.env.example` lists them with placeholders and DEPLOY.md explains them: `GEMINI_API_KEY`, `GEMINI_MODEL`, `ALLOWED_ORIGINS`, `RATE_LIMIT_PER_MINUTE` (server), `VITE_API_BASE_URL` (public, build time), `PORT`, `HOST`, `TRUST_PROXY` (plain Node server).
 
 ### Local development
 - `netlify dev` runs Vite and the edge function together and loads `.env`.
 - Plain `npm run dev` runs the UI only (the sample bill still works).
+- `npm run mock` runs the app with a fake Gemini that can produce every error. `npm run server` runs the backend on plain Node.
 
 ---
 
 ## 12. Security and privacy
-- `GEMINI_API_KEY` exists only in `.env` (git-ignored) and in Netlify environment variables. **Never** in `src/`, never in `VITE_*` variables, never committed.
+- `GEMINI_API_KEY` exists only in `.env` (git-ignored) and in the host's environment variables. Only the host adapters read it. **Never** in `src/`, never in `VITE_*` variables, never committed.
 - Before every commit: check that `git status` doesn't show `.env`.
 - No server-side storage of images or results. No analytics that capture bill content.
-- Show a small privacy note: "Bills are processed by Google Gemini to generate your explanation and are not stored by Bill Lens." On Gemini's free tier, Google may use submitted content to improve its products; the paid tier does not.
-- The edge function rejects requests over the size limit and any non-POST methods.
+- Show a small privacy note (§6.1): Gemini reads the bill, Bill Lens does not store it. PRIVACY.md is the full policy. On Gemini's free tier, Google may use submitted content to improve its products; the paid tier does not.
+- The server rejects requests over the size limit, methods other than POST, other websites (unless listed in `ALLOWED_ORIGINS`), and too many requests from one visitor.
 
 ---
 
@@ -538,7 +543,7 @@ Must include:
 2. **The problem** (Pakistan context: confusing bills, rising costs, language barrier).
 3. **What it does** (feature list with emojis).
 4. **How Gemini is used** (multimodal bill reading, structured JSON output, bilingual explanation, streaming).
-5. Tech stack + architecture diagram (simple Mermaid: Browser → Netlify Edge Function → Gemini API).
+5. Tech stack + architecture diagram (simple Mermaid: Browser → shared backend on Netlify, Vercel or Node → Gemini API).
 6. Run locally (clone, `npm i`, copy `.env.example` → `.env`, `netlify dev`).
 7. Privacy note.
 8. Roadmap (Phases 2 and 3).

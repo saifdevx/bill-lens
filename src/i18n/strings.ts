@@ -25,6 +25,7 @@ export const strings = {
     ur: "آپ کا بل گوگل جیمینائی پڑھتا ہے۔ بل لینس اسے محفوظ نہیں کرتا، لیکن گوگل اسے اپنی سروسز بہتر بنانے کے لیے استعمال کر سکتا ہے۔ براہِ کرم پہلے اپنا نام، پتہ اور ریفرنس نمبر ڈھانپ لیں۔",
   },
   "home.gemini": { en: "Powered by Gemini", ur: "جیمینائی کی مدد سے" },
+  "home.github": { en: "See the code on GitHub", ur: "گِٹ ہب پر کوڈ دیکھیں" },
   "home.chip.charges": { en: "Every charge explained", ur: "ہر چارج کی وضاحت" },
   "home.chip.languages": { en: "Urdu & English", ur: "اردو اور انگریزی" },
   "home.chip.listen": { en: "Listen out loud", ur: "آواز میں سنیں" },

@@ -182,6 +182,34 @@ describe("client", () => {
     }
   });
 
+  it("names every failure, and retries only where that helps", async () => {
+    const json = (code, status) => () => Response.json({ code }, { status });
+    const cutOff = () =>
+      reply(new ReadableStream({ start: (c) => (c.enqueue(new Uint8Array([123])), c.error(new Error("cut"))) }));
+    for (const [response, expected, tries] of [
+      [json("QUOTA", 429), "QUOTA", 1],
+      [json("TIMEOUT", 504), "TIMEOUT", 1],
+      [json("TOO_LARGE", 413), "TOO_LARGE", 1],
+      [json("BAD_INPUT", 400), "UNREADABLE", 2],
+      [json("CONFIG", 500), "SERVER", 2],
+      [json("FORBIDDEN", 403), "SERVER", 2],
+      // No code of ours: the host answered, not our server
+      [() => reply("", { status: 413 }), "TOO_LARGE", 1],
+      [() => reply("", { status: 429 }), "RATE_LIMIT", 1],
+      [() => reply("", { status: 502 }), "UNREACHABLE", 2],
+      [() => reply("<!doctype html>", { headers: { "content-type": "text/html" } }), "UNREACHABLE", 2],
+      [cutOff, "INTERRUPTED", 2],
+    ]) {
+      const { error, calls } = await run([response]);
+      assert.deepEqual([error.code, calls], [expected, tries]);
+    }
+  });
+
+  it("uses the same website, or the address in VITE_API_BASE_URL", () => {
+    assert.equal(client.apiUrl(""), "/api/analyze");
+    assert.equal(client.apiUrl(" https://api.example/ "), "https://api.example/api/analyze");
+  });
+
   it("does not retry a rate limit", async () => {
     const { error, calls } = await run([() => Response.json({ code: "RATE_LIMIT" }, { status: 429 })]);
     assert.ok(code("RATE_LIMIT")(error) && calls === 1);

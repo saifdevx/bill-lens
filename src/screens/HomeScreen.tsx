@@ -57,6 +57,14 @@ export function HomeScreen({ hasBill, onPick, onTrySample }: Props) {
         <PakistanFlag />
         {t("home.footer")}
         <span className="mt-1 block font-semibold text-violet-ink">{t("home.gemini")}</span>
+        <a
+          href="https://github.com/saifdevx/bill-lens"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-1 inline-flex min-h-12 items-center font-semibold text-emerald-ink underline underline-offset-4 hover:text-forest"
+        >
+          {t("home.github")}
+        </a>
       </motion.footer>
     </main>
   );

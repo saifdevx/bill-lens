@@ -18,7 +18,7 @@ You are building **Bill Lens**, a bilingual (English/Urdu) AI electricity-bill e
 If a skill is not installed, say so once and continue.
 
 ## Hard rules
-1. **Never put the Gemini API key in frontend code**, a `VITE_*` variable, a commit, a log or a chat message. It is read only in the edge function via `Netlify.env.get("GEMINI_API_KEY")`.
+1. **Never put the Gemini API key in frontend code**, a `VITE_*` variable, a commit, a log or a chat message. It exists only on the server. Only a host adapter may read it from the environment: `netlify/edge-functions/analyze.ts` (`Netlify.env.get`), `api/analyze.ts` and `server/node.mjs` (`process.env`). The adapter passes it to the shared core, `server/analyze.ts`, as a parameter. Files in `server/` other than `node.mjs` never read the environment and use only standard `Request`, `Response` and `fetch`.
 2. `.env` must be in `.gitignore`. Before any commit, run `git status` and confirm `.env` is not staged.
 3. **Never hard-code a Gemini model name from memory.** Use `GEMINI_MODEL` from env. Check the current Gemini API docs for the correct request fields (JSON schema field name, thinking config).
 4. **Never invent bill data.** The UI only shows what the AI read or what the deterministic checks compute.
@@ -40,6 +40,9 @@ If a skill is not installed, say so once and continue.
 - Dev, UI + edge function: `netlify dev` (needs Netlify CLI and `.env`)
 - Dev, UI only (sample bill works): `npm run dev`
 - Build: `npm run build`
+- Tests: `npm test`
+- See every error with a fake Gemini, without quota: `npm run mock`
+- Backend alone on plain Node: `npm run server`
 - **Never** run git push, create a GitHub repo or deploy to Netlify. The owner does all of that.
 
 ## Owner actions (Claude Code cannot do these)
