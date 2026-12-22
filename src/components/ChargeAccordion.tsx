@@ -13,7 +13,7 @@ export function ChargeAccordion({ bill }: { bill: BillAnalysis }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div className="rounded-md bg-white px-5 py-2 shadow-card">
+    <div className="rounded-md bg-surface px-5 py-2 [box-shadow:var(--shadow-card)]">
       <p className="pt-2 pb-1 text-sm text-muted">{t("charges.hint")}</p>
       <LayoutGroup>
         <ul>

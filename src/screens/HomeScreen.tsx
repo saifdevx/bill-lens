@@ -75,9 +75,9 @@ function PakistanFlag() {
   return (
     <svg viewBox="0 0 30 20" className="me-2 inline-block h-3.5 rounded-[2px] ring-1 ring-forest/15" aria-hidden>
       <path d="M0 0h30v20H0z" fill="#fff" />
-      <path d="M7.500 0H30v20H7.500z" fill="var(--color-forest)" />
+      <path d="M7.500 0H30v20H7.500z" fill="var(--color-deep)" />
       <circle cx="18.300" cy="10.300" r="5.800" fill="#fff" />
-      <circle cx="19.900" cy="8.900" r="5.300" fill="var(--color-forest)" />
+      <circle cx="19.900" cy="8.900" r="5.300" fill="var(--color-deep)" />
       <path d="m22 5.200.700 1.500 1.600.100-1.200 1.100.400 1.600-1.500-.800-1.400.900.300-1.700-1.200-1.100 1.600-.200z" fill="#fff" />
     </svg>
   );

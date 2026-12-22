@@ -1,3 +1,20 @@
+# Checkpoint 3A progress (finished 22 Dec 2026)
+
+Dark mode, share card and installable app are built. 3B and 3C are not started.
+
+## State
+- `npm run build` passes with no warnings. `npm test` passes: 39 tests.
+- Tested in the production build (`vite preview`) at 360 and 1280 px, English and Urdu, light and dark: Home, Results, the error screen, update notice, install card.
+- Offline: with the server stopped, the app loaded from the service worker and the sample bill opened.
+- Updates: two rebuilds in a row each showed "A new version is ready"; Update moved the page to the newest build.
+- Share: the download fallback saved a 1080x1350 JPEG (about 110 kB). The browser pane has no Web Share, so the share sheet itself was not tested.
+- The install card was shown with a simulated `beforeinstallprompt`; the pane never fires a real one.
+
+## Owner
+- On an Android phone with Chrome: install from the card, open the app in flight mode, try the sample bill, share the summary to WhatsApp.
+- On an iPhone: Share → Add to Home Screen, check the icon, and share the summary (the share sheet needs a real device).
+- After the next deploy, open the installed app: the update notice should appear once.
+
 # Checkpoint 2B progress (finished 21 Dec 2026)
 
 All 14 items are built. What is left needs the owner: a real phone, a real bill, and a live deploy.

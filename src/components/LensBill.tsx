@@ -102,7 +102,7 @@ function Lens({ imageUrl }: { imageUrl: string }) {
           animate={lens}
           transition={GLIDE}
         >
-          <div className="absolute top-[81%] left-[81%] h-[13%] w-[46%] origin-left rotate-45 rounded-full bg-forest shadow-lg" />
+          <div className="absolute top-[81%] left-[81%] h-[13%] w-[46%] origin-left rotate-45 rounded-full bg-deep shadow-lg" />
           <div className="absolute inset-0 overflow-hidden rounded-full bg-white shadow-[0_14px_30px_-8px_rgba(1,65,28,0.5)]">
             <motion.img
               src={imageUrl}
@@ -114,7 +114,7 @@ function Lens({ imageUrl }: { imageUrl: string }) {
               transition={GLIDE}
             />
           </div>
-          <div className="absolute inset-0 rounded-full border-[6px] border-forest shadow-[inset_0_0_0_2px_var(--color-emerald),inset_0_10px_18px_rgba(59,164,255,0.22)]" />
+          <div className="absolute inset-0 rounded-full border-[6px] border-deep shadow-[inset_0_0_0_2px_var(--color-emerald),inset_0_10px_18px_rgba(59,164,255,0.22)]" />
         </motion.div>
       </motion.div>
       <Caption key="caption" textKey={stop.key} />
@@ -139,7 +139,7 @@ function Caption({ textKey }: { textKey: StringKey }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.22 }}
-          className="rounded-2xl bg-forest px-4 py-2.5 text-center text-base font-semibold text-white shadow-lg"
+          className="rounded-2xl bg-deep px-4 py-2.5 text-center text-base font-semibold text-white shadow-lg"
         >
           {t(textKey)}
         </motion.p>

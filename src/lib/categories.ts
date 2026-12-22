@@ -7,11 +7,11 @@ export const CATEGORIES: { id: Category; color: string }[] = [
   { id: "adjustment", color: "var(--color-amber)" },
   { id: "fixed", color: "var(--color-sky)" },
   { id: "arrears", color: "var(--color-coral)" },
-  { id: "other", color: "#8b9891" },
+  { id: "other", color: "var(--color-grey)" },
 ];
 
 export const categoryColor = (id: Category): string =>
-  CATEGORIES.find((c) => c.id === id)?.color ?? "#8b9891";
+  CATEGORIES.find((c) => c.id === id)?.color ?? "var(--color-grey)";
 
 export interface CategoryTotal {
   id: Category;

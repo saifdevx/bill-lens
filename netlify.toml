@@ -4,6 +4,17 @@
 
 # /api/analyze is declared inside netlify/edge-functions/analyze.ts, next to its rate limit
 
+# The service worker must be checked for a new version on every visit, never served from a cache
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/workbox-*.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

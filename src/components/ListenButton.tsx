@@ -35,7 +35,7 @@ export function ListenButton({ reader }: { reader: ReturnType<typeof useReadAlou
         <button
           type="button"
           onClick={main.onClick}
-          className="flex min-h-12 items-center gap-2.5 rounded-full bg-forest px-5 font-bold text-white"
+          className="flex min-h-12 items-center gap-2.5 rounded-full bg-forest px-5 font-bold text-bg"
         >
           {main.icon}
           {main.label}
@@ -63,14 +63,14 @@ export function ListenButton({ reader }: { reader: ReturnType<typeof useReadAlou
             ref={reveal}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-3 rounded-2xl bg-[#e0f0ff] p-4"
+            className="mt-3 rounded-2xl bg-tint-sky p-4"
           >
             <p>{t(notice === "noUrdu" ? "listen.noUrdu" : "listen.failed")}</p>
             {notice === "noUrdu" ? (
               <button
                 type="button"
                 onClick={reader.startEnglish}
-                className="mt-3 flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-bold text-forest"
+                className="mt-3 flex min-h-12 items-center gap-2 rounded-full bg-surface px-5 font-bold text-forest"
               >
                 <Play className="size-4.5 fill-current" aria-hidden />
                 {t("listen.inEnglish")}

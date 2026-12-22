@@ -70,7 +70,8 @@ Primary device: **Android phone, mid-range, sometimes on slow mobile data.** Des
 | API address | `VITE_API_BASE_URL` | Public. Empty means the same website. Needed when the app runs inside a store wrapper |
 | Voice | **Web Speech API** (`speechSynthesis`) | Free, on-device |
 | Sound FX | **Web Audio API** | Generated in code, no audio files |
-| Storage | `localStorage` only (language, mute setting) | No database |
+| Storage | `localStorage` only (language, mute, theme, "no thanks" to installing) | No database |
+| Installable app | **vite-plugin-pwa** (Workbox, `generateSW`) | Manifest, icons, offline shell; see `docs/decisions.md` (3A) |
 
 **Why an Edge Function and not a regular Netlify Function:** regular (synchronous) Netlify Functions time out after 10 seconds on the free plan, and a Gemini vision call can take longer. Edge Functions only count CPU time (50 ms), not time spent waiting on Gemini, and can stream for as long as they start responding within 40 seconds. We stream Gemini's output to the browser, and the browser assembles the final JSON.
 
@@ -120,6 +121,7 @@ Order of cards, top to bottom:
    - "Total payable" with the amount **counting up** from 0 (e.g. `Rs 18,450`).
    - Chips: 📅 Due date · ⚡ Units used · 🧾 Billing month · Provider name (e.g. "IESCO").
    - Small line: "After due date: Rs X" (if printed).
+   - Under the card: **Share summary** (Checkpoint 3A). Makes a 1080×1350 image in the browser (canvas, no server, no AI): total, units, month, the biggest part of the bill, the most serious flag (or the first tip), the app name and address, in the current language. Never the provider, a name, address or reference number. Uses the Web Share API with the image where `navigator.canShare({ files })` allows it, otherwise downloads it.
    - Success chime + light haptic (`navigator.vibrate(30)`) when this card appears.
 
 2. **Summary card** ("In simple words")
@@ -224,7 +226,10 @@ These replace the earlier "Step 1 to 4" split. Build only the current checkpoint
 - **Checkpoint 1B (done):** camera/upload, image compression, edge function with Gemini streaming, client stream reader with zod validation and retry, minimal error screen.
 - **Checkpoint 2A (done, needs a real-phone check):** voice read-aloud, sound effects, mute, haptics, animation polish.
 - **Checkpoint 2B (done, needs a real-phone check):** all error states, privacy notes, accessibility and speed pass, README, DEPLOY.md, final PRD checklist.
-- **Checkpoint 3 (later, optional):** ask-about-my-bill chat, complaint letter, share card, appliance estimator, bill history, dark mode, PWA, gas and water bills.
+- **Checkpoint 3A (done, needs a real-phone check):** dark mode (toggle in the top bar, system default, choice remembered), share card (summary image made in the browser, Web Share API with a download fallback, no personal data), installable app (manifest, icons, service worker, offline app shell and sample bill, never caches the analysis API, safe updates, install prompt that never nags).
+- **Checkpoint 3B (later):** bill history and trend, appliance estimator.
+- **Checkpoint 3C (later):** ask-about-my-bill chat, complaint letter.
+- **Checkpoint 4 (later):** gas and water bills.
 
 ---
 
@@ -248,7 +253,7 @@ These replace the earlier "Step 1 to 4" split. Build only the current checkpoint
 
 **Background:** 3 large, soft, blurred gradient blobs (emerald, sky, violet at ~25% opacity) drifting slowly (20–30 s loops) behind the content. Pause them when `prefers-reduced-motion` is set.
 
-**Dark mode (Checkpoint 3; follows the system preference):** background `#06140D`, cards `rgba(255,255,255,0.06)`, text `#EAF5EF`; the accents stay the same.
+**Dark mode (Checkpoint 3A):** follows the system setting until the person taps the sun/moon toggle in the top bar; the choice is remembered. Set on `html[data-theme]` by a script in `index.html` before the first paint, so it never flashes. Background `#06140D`, cards `rgba(255,255,255,0.06)`, solid surfaces `#0F241A`, text `#EAF5EF`, muted `#A3B8AD`; the accents stay the same. `--forest` is the heading colour, so it turns light (`#D4F2E2`); `--deep` (`#01411C`) keeps the brand green in both themes (the total card, text on amber, the flag). Text-safe shades lighten: emerald `#3FD9A0`, sky `#8CC8FF`, coral `#FF9E92`, amber `#FFC94D`, violet `#B8A8FF`. Flag tints: coral `#33191A`, amber `#2E2510`, sky `#0F2338`. Background blobs drop to 16% opacity. All pairs pass WCAG AA.
 
 **Text-safe shades:** emerald, sky, coral and amber are too light for small text on `--bg`. For text and icons use `--emerald-ink` `#00704F`, `--sky-ink` `#1260AD`, `--coral-ink` `#B23426`, `--amber-ink` `#855700`, `--violet-ink` `#5B3DE0`.
 
@@ -447,7 +452,7 @@ Bill Lens/
 ├─ .gitignore                      # includes .env, node_modules, dist, .netlify
 ├─ index.html
 ├─ package.json
-├─ public/                         # favicon.svg, robots.txt
+├─ public/                         # favicon.svg, robots.txt, PWA icons (192, 512, maskable 512, apple-touch)
 ├─ docs/                           # decisions.md, progress.md
 ├─ server/                         # the whole backend: standard Request, Response, fetch only
 │  ├─ analyze.ts                   # handleAnalyze(request, { settings, visitor })
@@ -474,6 +479,9 @@ Bill Lens/
    │  ├─ sound.ts                  # Web Audio sound engine
    │  ├─ speech.ts                 # Web Speech wrapper
    │  ├─ useReadAloud.ts           # listen / pause / continue / stop state
+   │  ├─ theme.ts                  # light/dark store (3A)
+   │  ├─ shareCard.ts              # canvas summary image (3A, loaded on demand)
+   │  ├─ pwa.ts                    # service worker updates, install prompt (3A)
    │  └─ haptics.ts
    ├─ sample/
    │  ├─ sample-bill.svg
@@ -488,6 +496,7 @@ Bill Lens/
    │  ├─ FlagCard.tsx
    │  ├─ ChargeAccordion.tsx
    │  ├─ SoundToggle.tsx
+   │  ├─ ThemeToggle.tsx, ShareButton.tsx, InstallPrompt.tsx, UpdateToast.tsx   # 3A
    │  ├─ SummaryCard.tsx
    │  └─ ListenButton.tsx
    └─ screens/

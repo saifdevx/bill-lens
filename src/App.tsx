@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { TopBar } from "./components/TopBar";
+import { UpdateToast } from "./components/UpdateToast";
 import { listenForTaps, startHum, stopHum } from "./lib/sound";
 import { useBillFlow } from "./lib/useBillFlow";
 import { AnalyzingScreen } from "./screens/AnalyzingScreen";
@@ -27,6 +28,7 @@ export function App() {
       <AnimatePresence mode="wait" initial={false} onExitComplete={scrollToTop}>
         <CurrentScreen key={flow.screen.name} {...flow} />
       </AnimatePresence>
+      <UpdateToast />
     </MotionConfig>
   );
 }

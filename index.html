@@ -6,7 +6,17 @@
     <title>Bill Lens: your electricity bill, crystal clear</title>
     <meta name="description" content="See where your electricity bill money went, in simple English or Urdu." />
     <meta name="theme-color" content="#FAF8F3" />
+    <!-- Sets the theme before the first paint, so a dark-mode visit never flashes white. Same key as src/lib/theme.ts -->
+    <script>
+      try {
+        var theme = localStorage.getItem("bill-lens:theme");
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        if (theme === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#06140D");
+      } catch (e) {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Fonts load without blocking the first paint; system fonts show until they arrive -->

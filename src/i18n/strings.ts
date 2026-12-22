@@ -7,6 +7,9 @@ export const strings = {
   "app.sound": { en: "Sound effects", ur: "آوازیں" },
   "app.soundOn": { en: "Sound effects are on", ur: "آوازیں آن ہیں" },
   "app.soundOff": { en: "Sound effects are off", ur: "آوازیں بند ہیں" },
+  "app.darkMode": { en: "Dark mode", ur: "ڈارک موڈ" },
+  "app.darkOn": { en: "Dark mode is on", ur: "ڈارک موڈ آن ہے" },
+  "app.darkOff": { en: "Dark mode is off", ur: "ڈارک موڈ بند ہے" },
   "app.title": {
     en: "Bill Lens: your electricity bill, crystal clear",
     ur: "بل لینس: آپ کا بجلی کا بل، صاف صاف",
@@ -236,6 +239,34 @@ export const strings = {
   "charges.hint": { en: "Tap a line to see what it means.", ur: "مطلب جاننے کے لیے کسی سطر کو چھوئیں۔" },
   "charges.total": { en: "Total payable", ur: "کل واجب الادا رقم" },
   "tips.title": { en: "Ways to save", ur: "بچت کے طریقے" },
+
+  "pwa.updateReady": { en: "A new version of Bill Lens is ready.", ur: "بل لینس کا نیا ورژن تیار ہے۔" },
+  "pwa.update": { en: "Update", ur: "اپ ڈیٹ کریں" },
+  "pwa.later": { en: "Later", ur: "بعد میں" },
+  "install.title": { en: "Add Bill Lens to your home screen", ur: "بل لینس کو اپنی ہوم اسکرین پر لگائیں" },
+  "install.text": {
+    en: "Open it like an app. The sample bill works even without internet.",
+    ur: "اسے ایپ کی طرح کھولیں۔ نمونے کا بل انٹرنیٹ کے بغیر بھی چلتا ہے۔",
+  },
+  "install.button": { en: "Install", ur: "انسٹال کریں" },
+  "install.notNow": { en: "No thanks", ur: "نہیں، شکریہ" },
+
+  "share.button": { en: "Share summary", ur: "خلاصہ شیئر کریں" },
+  "share.making": { en: "Making image…", ur: "تصویر بن رہی ہے…" },
+  "share.label": { en: "My electricity bill", ur: "میرا بجلی کا بل" },
+  /** {percent} arrives with its % sign, kept left-to-right */
+  "share.biggest": { en: "Biggest part: {category}, {percent}", ur: "سب سے بڑا حصہ: {category}، {percent}" },
+  "share.footer": { en: "Explained in seconds by Bill Lens", ur: "بل لینس نے سیکنڈوں میں سمجھایا" },
+  "share.title": { en: "My electricity bill, explained", ur: "میرے بجلی کے بل کی وضاحت" },
+  "share.saved": {
+    en: "Image saved. You can share it from your downloads.",
+    ur: "تصویر محفوظ ہو گئی۔ آپ اسے اپنی ڈاؤن لوڈز سے شیئر کر سکتے ہیں۔",
+  },
+  "share.failed": { en: "Couldn’t make the image. Please try again.", ur: "تصویر نہیں بن سکی۔ دوبارہ کوشش کریں۔" },
+  "share.private": {
+    en: "Shows the total, units, month and one key point. No name, address or reference number.",
+    ur: "اس میں کل رقم، یونٹ، مہینہ اور ایک اہم بات ہوتی ہے۔ نام، پتہ یا ریفرنس نمبر نہیں۔",
+  },
 
   "flag.usage.title": {
     en: "Usage {percent}% above your average",

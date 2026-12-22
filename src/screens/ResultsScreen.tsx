@@ -4,9 +4,11 @@ import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { ChargeAccordion } from "../components/ChargeAccordion";
 import { DonutChart } from "../components/DonutChart";
 import { FlagCard } from "../components/FlagCard";
+import { InstallPrompt } from "../components/InstallPrompt";
 import { LowConfidence } from "../components/LowConfidence";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SavingTips } from "../components/SavingTips";
+import { ShareButton } from "../components/ShareButton";
 import { SummaryCard } from "../components/SummaryCard";
 import { TotalCard } from "../components/TotalCard";
 import { TrendChart } from "../components/TrendChart";
@@ -43,6 +45,7 @@ export function ResultsScreen({ bill, isSample, onTrySample, onHome }: Props) {
         <motion.div variants={rise}>
           <h1 ref={heading} tabIndex={-1} className="sr-only">{t("results.title")}</h1>
           <TotalCard bill={bill} isSample={isSample} />
+          {bill.totalPayable !== null ? <ShareButton bill={bill} flags={flags} isSample={isSample} /> : null}
         </motion.div>
 
         {bill.confidence === "low" ? (
@@ -92,6 +95,7 @@ export function ResultsScreen({ bill, isSample, onTrySample, onHome }: Props) {
         <motion.p variants={rise} className="text-center text-sm text-muted">
           {t(isSample ? "results.sampleFootnote" : "results.footnote")}
         </motion.p>
+        <InstallPrompt />
       </motion.div>
 
       <motion.div

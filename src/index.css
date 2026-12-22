@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the app's own theme choice, not only the system setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* System fonts resized to match the web fonts, so nothing jumps when those arrive.
    Latin only: Arial also has Urdu letters and would replace Nastaliq. */
 @font-face {
@@ -50,6 +53,14 @@
   --color-coral-ink: #b23426;
   --color-amber-ink: #855700;
   --color-violet-ink: #5b3de0;
+  /* Solid cards, and pale backgrounds for flag cards and notes */
+  --color-surface: #ffffff;
+  --color-tint-coral: #ffe6e2;
+  --color-tint-amber: #fff1cc;
+  --color-tint-sky: #e0f0ff;
+  /* The brand's dark green in both themes: the total card, text on amber, the flag */
+  --color-deep: #01411c;
+  --color-grey: #8b9891;
 
   --font-display: "Sora", "Sora Fallback", "Noto Nastaliq Urdu", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", "Jakarta Fallback", "Noto Nastaliq Urdu", system-ui, sans-serif;
@@ -72,6 +83,28 @@
   --text-5xl--line-height: 1.08;
 }
 
+/* Dark theme (PRD §8.1): deep green-black base, the same bright accents.
+   `forest` is the heading colour, so it turns light; `deep` keeps the brand green. */
+html[data-theme="dark"] {
+  --color-bg: #06140d;
+  --color-ink: #eaf5ef;
+  --color-muted: #a3b8ad;
+  --color-forest: #d4f2e2;
+  --color-card: rgba(255, 255, 255, 0.06);
+  --color-surface: #0f241a;
+  --color-tint-coral: #33191a;
+  --color-tint-amber: #2e2510;
+  --color-tint-sky: #0f2338;
+  --color-emerald-ink: #3fd9a0;
+  --color-sky-ink: #8cc8ff;
+  --color-coral-ink: #ff9e92;
+  --color-amber-ink: #ffc94d;
+  --color-violet-ink: #b8a8ff;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --blob-opacity: 0.16;
+}
+
 /* Nastaliq is drawn 1.15x larger and needs tall lines */
 html[lang="ur"] {
   --text-sm: 1rem;
@@ -91,6 +124,8 @@ html[lang="ur"] {
 @layer base {
   html {
     color-scheme: light;
+    --glass-edge: #fff;
+    --blob-opacity: 0.25;
     background: var(--color-bg);
     -webkit-text-size-adjust: 100%;
   }
@@ -110,6 +145,7 @@ html[lang="ur"] {
     color: var(--color-forest);
     text-wrap: balance;
   }
+  html[data-theme="dark"] { color-scheme: dark; }
   p { text-wrap: pretty; }
   /* Every button answers a press: quick down, gentle release */
   button {
@@ -144,7 +180,7 @@ html[lang="ur"] {
 /* No backdrop blur: only soft gradients sit behind cards, so it shows nothing and slows cheap phones */
 @utility glass {
   background: var(--color-card);
-  border: 1px solid #fff;
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
@@ -168,7 +204,7 @@ html[lang="ur"] {
   width: 34rem;
   height: 34rem;
   border-radius: 999px;
-  opacity: 0.25;
+  opacity: var(--blob-opacity);
 }
 .wave-bar {
   width: 3px;

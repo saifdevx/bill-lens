@@ -7,7 +7,7 @@ import { SecondaryButton } from "./SecondaryButton";
 export function LowConfidence({ onRetry, onTrySample }: { onRetry: () => void; onTrySample: () => void }) {
   const { t } = useLanguage();
   return (
-    <div className="rounded-card bg-[#fff1cc] p-5">
+    <div className="rounded-card bg-tint-amber p-5">
       <p className="flex gap-3 font-medium">
         <ScanSearch className="size-6 shrink-0 text-amber-ink rtl:mt-1.5" aria-hidden />
         {t("results.lowConfidence")}

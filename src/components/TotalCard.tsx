@@ -15,13 +15,13 @@ export function TotalCard({ bill, isSample }: { bill: BillAnalysis; isSample: bo
     <div className="relative text-white">
       {/* A separate layer: a filter shadow would be redrawn on every step of the count-up */}
       <div aria-hidden className="absolute inset-0 rounded-card shadow-[0_18px_40px_-8px_rgba(1,65,28,0.38)]" />
-      <div className={`relative bg-forest px-5 pt-5 pb-6 ${hasStub ? "ticket-top" : "rounded-card"}`}>
+      <div className={`relative bg-deep px-5 pt-5 pb-6 ${hasStub ? "ticket-top" : "rounded-card"}`}>
         <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
           {bill.provider !== null ? (
             <p className="font-semibold text-white/85" dir="auto">{bill.provider}</p>
           ) : null}
           {isSample ? (
-            <p className="rounded-full bg-amber px-2.5 py-1 text-sm font-bold text-forest">
+            <p className="rounded-full bg-amber px-2.5 py-1 text-sm font-bold text-deep">
               {t("results.sample")}
             </p>
           ) : null}

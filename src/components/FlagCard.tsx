@@ -4,9 +4,9 @@ import { useLanguage } from "../i18n/LanguageContext";
 import type { Flag, Severity } from "../types";
 
 const LOOK: Record<Severity, { Icon: LucideIcon; card: string; icon: string; ink: string }> = {
-  alert: { Icon: CircleAlert, card: "bg-[#ffe6e2]", icon: "bg-coral text-forest", ink: "text-coral-ink" },
-  warning: { Icon: TriangleAlert, card: "bg-[#fff1cc]", icon: "bg-amber text-forest", ink: "text-amber-ink" },
-  info: { Icon: Info, card: "bg-[#e0f0ff]", icon: "bg-sky text-forest", ink: "text-sky-ink" },
+  alert: { Icon: CircleAlert, card: "bg-tint-coral", icon: "bg-coral text-deep", ink: "text-coral-ink" },
+  warning: { Icon: TriangleAlert, card: "bg-tint-amber", icon: "bg-amber text-deep", ink: "text-amber-ink" },
+  info: { Icon: Info, card: "bg-tint-sky", icon: "bg-sky text-deep", ink: "text-sky-ink" },
 };
 
 interface Props {

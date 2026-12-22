@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { AnimatedBackground } from "./components/AnimatedBackground";
 import { LanguageProvider } from "./i18n/LanguageContext";
+import { startPwa } from "./lib/pwa";
 import "./index.css";
 
 const root = document.getElementById("root");
@@ -17,3 +18,5 @@ createRoot(root).render(
     </LanguageProvider>
   </StrictMode>,
 );
+
+startPwa();
